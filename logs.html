@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log analysis | Ignisyn Systems</title>
+  <meta name="description" content="Datalog analysis from Ignisyn Systems.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.className = 'js';</script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="mark" href="index.html">
+        <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+          <defs><linearGradient id="g" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff4d1a"/><stop offset="1" stop-color="#ffc36b"/></linearGradient></defs>
+          <path d="M16 3c3 5 8 8 8 15a8 8 0 0 1-16 0c0-4 2-6 4-8 0 3 1 5 3 6-1-5 0-9 1-13z" fill="url(#g)"/>
+        </svg>
+        <span>Ignisyn Systems</span>
+      </a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav id="menu" class="menu" aria-label="Main">
+        <a href="tuning.html">Remote tuning</a>
+        <a href="logs.html" aria-current="page">Log analysis</a>
+        <a href="news.html">News</a>
+        <a class="btn" href="contact.html">Get a quote</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+
+    <section class="hero small">
+      <canvas aria-hidden="true"></canvas>
+      <div class="wrap">
+        <h1>Log analysis</h1>
+        <p class="lede">Something feel off, or want a second opinion on your tune? Upload your datalogs and we'll go through them and write up what we find.</p>
+        <div class="actions"><a class="btn" href="contact.html?service=logs">Upload logs</a></div>
+        <!-- PLACEHOLDERS: fill in real numbers -->
+        <dl class="glance">
+          <div><dt>Price</dt><dd>[$ fixed price]</dd></div>
+          <div><dt>Turnaround</dt><dd>[e.g. 2 business days]</dd></div>
+          <div><dt>You get</dt><dd>A written report</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap two-col">
+        <div>
+          <p class="kicker">What you get</p>
+          <h2>A report, not a guess</h2>
+          <!-- DRAFT: adjust to what you actually check -->
+          <p class="muted">We go through the log and send back notes on what we see, flagged by how much it matters, with what we'd change.</p>
+          <ul class="list">
+            <li>Knock and timing</li>
+            <li>Air/fuel ratio and fuel trims</li>
+            <li>Boost and load</li>
+            <li>Temperatures</li>
+            <li>Anything else that looks off</li>
+          </ul>
+        </div>
+        <div>
+          <p class="kicker">Before you upload</p>
+          <h2>How to send logs</h2>
+          <ol class="list">
+            <li>Log the problem when it happens, not just a cruise around the block.</li>
+            <li>Name files so we can tell them apart, e.g. <code>pull-3rd-gear.csv</code>.</li>
+            <li>CSV or your logger's own format is fine. Zip lots of files together.</li>
+            <li>Max [size] per upload. Bigger than that? Email us for a link.</li>
+            <li>Tuning with us already? Add your request number so it lands in the right place.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <p class="kicker">Loggers</p>
+        <h2>What to log, by platform</h2>
+        <div class="faq">
+          <!-- PLACEHOLDERS: one entry per logger/platform with its channel list -->
+          <details><summary>[Logger / platform 1]</summary><p>[Channels to record, sample rate, file format]</p></details>
+          <details><summary>[Logger / platform 2]</summary><p>[Channels to record, sample rate, file format]</p></details>
+          <details><summary>Not sure what to log?</summary><p>Send what you have and tell us the logger. We'll tell you what to add.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="wrap">
+        <h2>Got logs?</h2>
+        <div class="actions"><a class="btn" href="contact.html?service=logs">Upload logs</a><a class="btn ghost" href="mailto:hello@ignisyn-systems.com">hello@ignisyn-systems.com</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>&copy; <span id="year">2026</span> Ignisyn Systems</span>
+      <span><a href="tuning.html">Remote tuning</a> &middot; <a href="logs.html">Log analysis</a> &middot; <a href="news.html">News</a> &middot; <a href="mailto:hello@ignisyn-systems.com">hello@ignisyn-systems.com</a></span>
+    </div>
+  </footer>
+  <div class="draft-tag" role="note">Prototype draft &middot; not the live site</div>
+  <script src="flow.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>

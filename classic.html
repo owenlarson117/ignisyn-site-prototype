@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ignisyn Systems (classic layout)</title>
+  <meta name="description" content="Ignisyn Systems: engine control, driver adaptation, adaptive avionics, remote tuning and log analysis.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.className = 'js';</script>
+</head>
+<body>
+  <header class="top over">
+    <div class="wrap">
+      <a class="mark" href="index.html">
+        <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+          <defs><linearGradient id="g" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff4d1a"/><stop offset="1" stop-color="#ffc36b"/></linearGradient></defs>
+          <path d="M16 3c3 5 8 8 8 15a8 8 0 0 1-16 0c0-4 2-6 4-8 0 3 1 5 3 6-1-5 0-9 1-13z" fill="url(#g)"/>
+        </svg>
+        <span>Ignisyn Systems</span>
+      </a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav id="menu" class="menu" aria-label="Main">
+        <a href="tuning.html">Remote tuning</a>
+        <a href="logs.html">Log analysis</a>
+        <a href="news.html">News</a>
+        <a class="btn" href="contact.html">Get a quote</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+
+    <section class="hero home">
+      <canvas aria-hidden="true" data-density="1100" data-speed="1" data-interactive></canvas>
+      <div class="wrap">
+        <h1 class="brand-title"><span class="l1">Ignisyn</span><span class="l2">Systems</span></h1>
+        <p class="lede reveal">Bespoke remote tunes for K20s, built around how you want your car to drive. Plus log analysis, engine control, driver adaptation and adaptive avionics.</p>
+        <div class="actions reveal">
+          <a class="btn" href="contact.html?service=tune">Get a tune quote</a>
+          <a class="btn ghost" href="contact.html?service=logs">Send us logs</a>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#services" aria-label="Scroll down"><span></span></a>
+    </section>
+
+    <section class="section" id="services">
+      <div class="wrap">
+        <p class="kicker reveal">Services</p>
+        <div class="service-rows">
+          <a class="service-row reveal" href="tuning.html">
+            <h2>Remote tuning</h2>
+            <p>A tune built for your car: your parts, and how you want it to drive. No shop visit.</p>
+            <span class="arrow" aria-hidden="true">&rarr;</span>
+          </a>
+          <a class="service-row reveal" href="logs.html">
+            <h2>Log analysis</h2>
+            <p>Send us your datalogs and we'll tell you what's going on.</p>
+            <span class="arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOCIAL FEED: sample cards. In WordPress a feed plugin fills this from your social accounts. -->
+    <section class="section feed-section">
+      <div class="wrap feed-head">
+        <div>
+          <p class="kicker reveal">Latest</p>
+          <h2 class="reveal">From the shop</h2>
+        </div>
+        <div class="feed-controls reveal">
+          <button class="round" data-dir="-1" aria-label="Previous posts">&larr;</button>
+          <button class="round" data-dir="1" aria-label="Next posts">&rarr;</button>
+        </div>
+      </div>
+      <div class="feed" tabindex="0" aria-label="Latest posts">
+          <article class="post-card">
+            <div class="post-media" style="--hue:14"></div>
+            <div class="post-body">
+              <p class="post-meta"><span class="platform">Instagram</span> &middot; <time>[date]</time></p>
+              <p>[Sample post. The photo and caption come straight from your social account.]</p>
+            </div>
+          </article>
+          <article class="post-card">
+            <div class="post-media" style="--hue:28"></div>
+            <div class="post-body">
+              <p class="post-meta"><span class="platform">Instagram</span> &middot; <time>[date]</time></p>
+              <p>[Sample post. The photo and caption come straight from your social account.]</p>
+            </div>
+          </article>
+          <article class="post-card">
+            <div class="post-media" style="--hue:200"></div>
+            <div class="post-body">
+              <p class="post-meta"><span class="platform">Instagram</span> &middot; <time>[date]</time></p>
+              <p>[Sample post. The photo and caption come straight from your social account.]</p>
+            </div>
+          </article>
+          <article class="post-card">
+            <div class="post-media" style="--hue:36"></div>
+            <div class="post-body">
+              <p class="post-meta"><span class="platform">Instagram</span> &middot; <time>[date]</time></p>
+              <p>[Sample post. The photo and caption come straight from your social account.]</p>
+            </div>
+          </article>
+          <article class="post-card">
+            <div class="post-media" style="--hue:8"></div>
+            <div class="post-body">
+              <p class="post-meta"><span class="platform">Instagram</span> &middot; <time>[date]</time></p>
+              <p>[Sample post. The photo and caption come straight from your social account.]</p>
+            </div>
+          </article>
+      </div>
+      <div class="wrap"><a class="more reveal" href="news.html">All updates &rarr;</a></div>
+    </section>
+
+    <!-- DRAFT COPY: edit the three lines below -->
+    <section class="section">
+      <div class="wrap">
+        <p class="kicker reveal">What we work on</p>
+        <div class="areas">
+          <div class="reveal"><h3>Engine control</h3><p>ECU software, built and tuned in-house.</p></div>
+          <div class="reveal"><h3>Driver adaptation</h3><p>Vehicle systems that adjust to the person driving.</p></div>
+          <div class="reveal"><h3>Adaptive avionics</h3><p>Flight systems that adjust as conditions change.</p></div>
+        </div>
+        <p class="muted reveal" style="margin-top:28px;max-width:52ch">Most of this isn't public yet. If you want to know more, ask.</p>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="wrap">
+        <h2 class="reveal">Got a car you want sorted?</h2>
+        <div class="actions reveal">
+          <a class="btn" href="contact.html">Get a quote</a>
+          <a class="btn ghost" href="mailto:hello@ignisyn-systems.com">hello@ignisyn-systems.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>&copy; <span id="year">2026</span> Ignisyn Systems</span>
+      <span><a href="tuning.html">Remote tuning</a> &middot; <a href="logs.html">Log analysis</a> &middot; <a href="news.html">News</a> &middot; <a href="mailto:hello@ignisyn-systems.com">hello@ignisyn-systems.com</a></span>
+    </div>
+  </footer>
+  <div class="draft-tag" role="note">Prototype draft &middot; not the live site</div>
+  <script src="flow.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>

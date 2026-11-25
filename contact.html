@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get a quote | Ignisyn Systems</title>
+  <meta name="description" content="Request a remote tune or log analysis from Ignisyn Systems.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.className = 'js';</script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="mark" href="index.html">
+        <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+          <defs><linearGradient id="g" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff4d1a"/><stop offset="1" stop-color="#ffc36b"/></linearGradient></defs>
+          <path d="M16 3c3 5 8 8 8 15a8 8 0 0 1-16 0c0-4 2-6 4-8 0 3 1 5 3 6-1-5 0-9 1-13z" fill="url(#g)"/>
+        </svg>
+        <span>Ignisyn Systems</span>
+      </a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav id="menu" class="menu" aria-label="Main">
+        <a href="tuning.html">Remote tuning</a>
+        <a href="logs.html">Log analysis</a>
+        <a href="news.html">News</a>
+        <a class="btn" href="contact.html" aria-current="page">Get a quote</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+
+    <section class="hero small">
+      <canvas aria-hidden="true"></canvas>
+      <div class="wrap">
+        <h1>Get a quote</h1>
+        <p class="lede">Tell us what you need and we'll get back to you within [reply time]. You can also email <a href="mailto:hello@ignisyn-systems.com">hello@ignisyn-systems.com</a>.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <form class="form" id="quote-form" novalidate>
+          <fieldset class="field full">
+            <legend>What do you need?</legend>
+            <div class="choices">
+              <label><input type="radio" name="service" value="tune" checked> Remote tune</label>
+              <label><input type="radio" name="service" value="logs"> Log analysis</label>
+              <label><input type="radio" name="service" value="other"> Something else</label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </div>
+
+          <div class="field">
+            <label for="vehicle">Vehicle <span class="hint">year, make, model</span></label>
+            <input type="text" id="vehicle" name="vehicle">
+          </div>
+          <div class="field">
+            <label for="engine">Engine <span class="hint">e.g. K20Z1, if you know it</span></label>
+            <input type="text" id="engine" name="engine">
+          </div>
+
+          <div class="field" data-for="tune logs">
+            <label for="tool">Tuning hardware / logger</label>
+            <select id="tool" name="tool">
+              <option value="">Choose one</option>
+              <!-- PLACEHOLDER options: replace with what you support -->
+              <option>[Tool 1]</option>
+              <option>[Tool 2]</option>
+              <option>Don't have one yet</option>
+              <option>Not sure</option>
+            </select>
+          </div>
+          <div class="field" data-for="tune">
+            <label for="fuel">Fuel</label>
+            <select id="fuel" name="fuel">
+              <option value="">Choose one</option>
+              <option>91 octane</option>
+              <option>93 octane</option>
+              <option>E85</option>
+              <option>Flex fuel</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <fieldset class="field full" data-for="tune">
+            <legend>Mods <span class="hint">tick all that apply</span></legend>
+            <div class="choices">
+              <label><input type="checkbox" name="mods" value="intake"> Intake</label>
+              <label><input type="checkbox" name="mods" value="header"> Header</label>
+              <label><input type="checkbox" name="mods" value="exhaust"> Exhaust</label>
+              <label><input type="checkbox" name="mods" value="cam-gear"> Cam gear</label>
+              <label><input type="checkbox" name="mods" value="cams"> Cams</label>
+              <label><input type="checkbox" name="mods" value="intake-manifold"> Intake manifold</label>
+              <label><input type="checkbox" name="mods" value="forced-induction"> Turbo / supercharger</label>
+              <label><input type="checkbox" name="mods" value="injectors"> Injectors</label>
+              <label><input type="checkbox" name="mods" value="fuel-pump"> Fuel pump</label>
+              <label><input type="checkbox" name="mods" value="internals"> Engine internals</label>
+              <label><input type="checkbox" name="mods" value="stock"> Stock</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field full" data-for="tune">
+            <legend>What matters most? <span class="hint">tick any</span></legend>
+            <div class="choices">
+              <label><input type="checkbox" name="priority" value="response"> Throttle response</label>
+              <label><input type="checkbox" name="priority" value="midrange"> Midrange</label>
+              <label><input type="checkbox" name="priority" value="top-end"> Top end</label>
+              <label><input type="checkbox" name="priority" value="smooth"> Smooth daily driving</label>
+              <label><input type="checkbox" name="priority" value="economy"> Economy</label>
+              <label><input type="checkbox" name="priority" value="track"> Track reliability</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field full" data-for="tune">
+            <legend>How do you use the car?</legend>
+            <div class="choices">
+              <label><input type="radio" name="use" value="daily"> Daily</label>
+              <label><input type="radio" name="use" value="street"> Weekend / street</label>
+              <label><input type="radio" name="use" value="track"> Track</label>
+              <label><input type="radio" name="use" value="mixed"> Mix</label>
+            </div>
+          </fieldset>
+
+          <div class="field" data-for="logs">
+            <label for="request">Request number <span class="hint">if you're already tuning with us</span></label>
+            <input type="text" id="request" name="request">
+          </div>
+          <div class="field" data-for="logs">
+            <label for="revision">Revision <span class="hint">which tune file you're running</span></label>
+            <input type="text" id="revision" name="revision">
+          </div>
+
+          <div class="field full">
+            <label for="details" data-label-tune="How do you want it to drive? Anything else we should know?" data-label-logs="What did you notice, and when does it happen?" data-label-other="What can we help with?">Details</label>
+            <textarea id="details" name="details"></textarea>
+          </div>
+
+          <div class="field full" data-for="tune logs">
+            <label for="logs">Log files <span class="hint" data-hint-tune="your current tune or base map, plus any logs you have" data-hint-logs="CSV, your logger's format or a .zip, max [size]">optional</span></label>
+            <div class="drop">
+              <input type="file" id="logs" name="logs" multiple>
+              <p style="margin:0"><strong>Choose files</strong> or drop them here</p>
+              <p class="hint" style="margin:6px 0 0">Name them so we can tell them apart, e.g. pull-3rd-gear.csv</p>
+              <ul class="files" aria-live="polite"></ul>
+            </div>
+          </div>
+
+          <div class="submit">
+            <button class="btn" type="submit">Send request</button>
+            <p class="form-status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>&copy; <span id="year">2026</span> Ignisyn Systems</span>
+      <span><a href="tuning.html">Remote tuning</a> &middot; <a href="logs.html">Log analysis</a> &middot; <a href="news.html">News</a> &middot; <a href="mailto:hello@ignisyn-systems.com">hello@ignisyn-systems.com</a></span>
+    </div>
+  </footer>
+  <div class="draft-tag" role="note">Prototype draft &middot; not the live site</div>
+  <script src="flow.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>

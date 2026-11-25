@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Cam timing | Ignisyn Systems (prototype)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Manrope:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.className = 'js';</script>
+  <style>
+    #gl { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; z-index: 0; pointer-events: none; }
+    .no-gl #gl { display: none; }
+    main, .foot { position: relative; z-index: 1; }
+    .mono { font-family: "IBM Plex Mono", monospace; }
+
+    .cam-stage { min-height: 100vh; display: grid; grid-template-columns: 1fr minmax(0, 560px); align-items: center; padding: 88px var(--pad) 48px; gap: 24px; }
+    .cam-stage::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, transparent 45%, rgba(10,10,13,.9) 62%); }
+    .cam-panel h1 { font-size: clamp(34px, 4vw, 54px); margin-bottom: 12px; }
+    .cam-panel .lede { font-size: 17px; margin-bottom: 22px; }
+
+    .readouts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--line-2); border-radius: 12px; overflow: hidden; margin-bottom: 14px; }
+    .readouts div { padding: 10px 14px; background: rgba(10,10,13,.7); }
+    .readouts div + div { border-left: 1px solid var(--line); }
+    .readouts dt { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+    .readouts dd { margin: 2px 0 0; font-size: 19px; color: var(--text); }
+    .readouts .hot dd { color: var(--gold); }
+    .src { font-size: 12px; color: var(--muted); margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
+    .src::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 8px var(--gold); }
+
+    .diagram { background: rgba(17,17,22,.85); border: 1px solid var(--line); border-radius: 14px; padding: 12px 12px 6px; }
+    .diagram svg { width: 100%; height: auto; display: block; }
+    .diagram text { font-family: "IBM Plex Mono", monospace; font-size: 11px; fill: #8a929c; }
+    .diagram .lbl-e { fill: #79d3ff; } .diagram .lbl-i { fill: #ffb35c; }
+    .dia-foot { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); padding: 4px 6px 6px; }
+    .dia-foot b { color: var(--text); font-weight: 500; }
+
+    .regions { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 6px; }
+    .regions li { font-size: 14px; color: var(--muted); padding: 8px 12px; border-radius: 10px; border: 1px solid transparent; transition: background .3s, border-color .3s, color .3s; }
+    .regions li b { color: var(--text); font-weight: 600; margin-right: 6px; }
+    .regions li.on { background: rgba(255,90,31,.1); border-color: rgba(255,138,61,.45); color: #e9e3db; }
+
+    .after { background: var(--bg); border-top: 1px solid var(--line); }
+    .gears { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); border: 1px solid var(--line-2); border-radius: 999px; padding: 4px 6px 4px 12px; margin-bottom: 14px; background: rgba(10,10,13,.7); }
+    .gears button { font: inherit; font-size: 12px; color: var(--muted); background: none; border: 0; border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+    .gears button[aria-pressed="true"] { color: var(--bg); background: var(--gold); }
+    .readouts small { font-size: 12px; color: var(--muted); }
+    .exh { display: grid; grid-template-columns: 1fr 140px 44px; align-items: center; gap: 10px; font-size: 12px; margin: 14px 0 0; }
+    .exh input { accent-color: #79d3ff; width: 100%; }
+    .exh output { color: #79d3ff; text-align: right; }
+    .note-small { font-size: 13px; margin: 10px 0 0; }
+    .gear-key { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--muted); margin-top: 12px; }
+    .key { display: inline-flex; align-items: center; gap: 6px; }
+    .key::before { content: ""; width: 10px; height: 10px; border-radius: 2px; background: var(--c); }
+    .modes { position: fixed; left: 12px; bottom: 12px; z-index: 30; font-size: 12px; background: rgba(10,10,13,.85); border: 1px solid var(--line-2); border-radius: 999px; padding: 6px 12px; color: var(--muted); }
+
+    @media (max-width: 900px) {
+      .cam-stage { grid-template-columns: 1fr; padding-top: 46vh; }
+      .cam-stage::before { background: linear-gradient(0deg, rgba(10,10,13,.95) 55%, transparent 75%); }
+      .cam-stage .spacer { display: none; }
+    }
+  </style>
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }</script>
+</head>
+<body>
+  <canvas id="gl" aria-hidden="true"></canvas>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="mark" href="index.html">
+        <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+          <defs><linearGradient id="g" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff4d1a"/><stop offset="1" stop-color="#ffc36b"/></linearGradient></defs>
+          <path d="M16 3c3 5 8 8 8 15a8 8 0 0 1-16 0c0-4 2-6 4-8 0 3 1 5 3 6-1-5 0-9 1-13z" fill="url(#g)"/>
+        </svg>
+        <span>Ignisyn Systems</span>
+      </a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav id="menu" class="menu" aria-label="Main">
+        <a href="tuning.html">Remote tuning</a>
+        <a href="logs.html">Log analysis</a>
+        <a href="news.html">News</a>
+        <a class="btn" href="contact.html">Get a quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="cam-stage">
+      <div class="spacer"></div>
+      <div class="cam-panel">
+        <p class="kicker">Cam timing</p>
+        <h1>Cam angle, cell by cell</h1>
+        <!-- DRAFT copy -->
+        <p class="lede muted">VTC moves the intake cam. We map its angle across RPM and load, with separate tables for the low cam and above the VTEC switch (the blue line). Pick a cell to see what the valves are doing there.</p>
+
+        <div class="gears mono" role="group" aria-label="VTC gear">
+          <span>VTC gear</span>
+          <button data-gear="25" aria-pressed="false">25&deg; gear</button>
+          <button data-gear="50" aria-pressed="true">50&deg; gear</button>
+        </div>
+
+        <p class="src mono" id="r-src">Following a drive</p>
+        <dl class="readouts mono">
+          <div><dt>RPM</dt><dd id="r-rpm">0</dd></div>
+          <div><dt>Load</dt><dd id="r-load">0%</dd></div>
+          <div class="hot"><dt>Intake cam</dt><dd><span id="r-adv">0&deg;</span> <small id="r-lim">of 50&deg;</small></dd></div>
+        </dl>
+
+        <figure class="diagram" style="margin:0">
+          <svg id="valve" viewBox="0 0 520 220" role="img" aria-label="Valve lift against crank angle for the selected cell">
+            <defs>
+              <linearGradient id="ig" x1="0" x2="1"><stop offset="0" stop-color="#ff5a1f"/><stop offset="1" stop-color="#ffc36b"/></linearGradient>
+            </defs>
+            <!-- axis -->
+            <line x1="30" y1="188" x2="490" y2="188" stroke="#3a3a44"/>
+            <line x1="30" y1="40" x2="30" y2="188" stroke="#25252d"/>
+            <line x1="260" y1="30" x2="260" y2="192" stroke="#4a4a55" stroke-dasharray="3 4"/>
+            <line x1="132.2" y1="40" x2="132.2" y2="192" stroke="#25252d"/>
+            <line x1="387.8" y1="40" x2="387.8" y2="192" stroke="#25252d"/>
+            <text x="260" y="206" text-anchor="middle">TDC</text>
+            <text x="132" y="206" text-anchor="middle">BDC</text>
+            <text x="388" y="206" text-anchor="middle">BDC</text>
+            <text x="36" y="34">lift</text>
+            <text x="490" y="182" text-anchor="end">crank &deg;</text>
+            <!-- curves -->
+            <rect id="range" y="40" height="148" fill="rgba(255,179,92,.07)"/>
+            <path id="ovl" fill="rgba(255,90,31,.35)" stroke="none"/>
+            <path id="int-max" fill="none" stroke="#ffb35c" stroke-width="1" stroke-dasharray="1 4" opacity=".55"/>
+            <path id="exh" fill="none" stroke="#79d3ff" stroke-width="2"/>
+            <path id="int-ref" fill="none" stroke="#ffb35c" stroke-width="1" stroke-dasharray="3 4" opacity=".45"/>
+            <path id="int" fill="none" stroke="url(#ig)" stroke-width="2.5"/>
+            <text class="lbl-e" x="80" y="62">exhaust</text>
+            <text class="lbl-i" x="440" y="62" text-anchor="end">intake</text>
+          </svg>
+          <figcaption class="dia-foot mono">
+            <span>Intake centerline <b id="r-icl">0&deg;</b></span>
+            <span>Overlap <b id="r-ovl">0&deg;</b></span>
+            <span style="opacity:.7">illustrative &middot; dashed 0&deg; &middot; dotted gear limit</span>
+          </figcaption>
+        </figure>
+
+        <!-- DRAFT: check these explanations match how you tune cam angle -->
+        <div class="exh mono">
+          <label for="exh-adj">Exhaust cam gear <span class="muted">(set once, not by the ECU)</span></label>
+          <input type="range" id="exh-adj" min="-10" max="10" step="1" value="0">
+          <output id="exh-val">0&deg;</output>
+        </div>
+
+        <!-- DRAFT: check these explanations match how you tune cam angle -->
+        <ul class="regions">
+          <li data-region="decel"><b>Off throttle</b>Cam near 0&deg;, fully retarded.</li>
+          <li data-region="idle"><b>Idle</b>Little advance, so idle stays smooth and steady.</li>
+          <li data-region="cruise"><b>Cruise</b>Plenty of advance and overlap, which helps economy at part throttle.</li>
+          <li data-region="wot"><b>Low cam, WOT</b>Advance builds with RPM toward the VTEC switch.</li>
+          <li data-region="vtec"><b>Above VTEC</b>High cam, its own table. Kept advanced at every load so the cam doesn't swing back between shifts.</li>
+        </ul>
+        <div class="legend mono gear-key"><span class="key" style="--c:#79d3ff">VTEC switch</span><span class="key" style="--c:#c0466f">wants more than a 25&deg; gear allows</span><span class="key" style="--c:#fff1c2">reached with the 50&deg; gear</span></div>
+        <!-- DRAFT note, from Hondata / Kpower guidance -->
+        <p class="note-small muted">Engines like the K24A2 come with a 25&deg; gear. Fitting a 50&deg; gear, factory or machined, means a tune and a piston-to-valve clearance check first.</p>
+      </div>
+    </section>
+
+    <section class="section after">
+      <div class="wrap">
+        <p class="kicker">Prototype</p>
+        <h2>Where this goes</h2>
+        <p class="muted" style="max-width:56ch">This could sit on the Remote tuning page as a "what we tune" section, next to the fuel map story on the home page.</p>
+        <a class="btn ghost" href="index.html">&larr; Back to the home prototype</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot"><div class="wrap"><span>&copy; 2026 Ignisyn Systems</span><span>Prototype</span></div></footer>
+  <div class="modes mono"><b class="draft-word">Prototype draft</b> &middot; Hover the map to pick a cell</div>
+
+  <script src="site.js"></script>
+  <script type="module" src="cam.js"></script>
+</body>
+</html>
