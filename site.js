@@ -1,4 +1,7 @@
 // Shared page behaviour: mobile menu, footer year, and the quote form.
+// Add ?draft to any URL to show the "Prototype draft" label
+if (/[?&]draft(=|&|$)/.test(location.search)) document.documentElement.classList.add('show-draft');
+
 (function () {
   var toggle = document.querySelector('.menu-toggle');
   var menu = document.getElementById('menu');
