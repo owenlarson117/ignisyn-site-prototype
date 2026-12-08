@@ -121,8 +121,8 @@ if (renderer) {
   });
   const picker = createPicker(S, camera);
   const cross = createCrosshair(S);
-  // The whole map (and everything drawn on it) at half size.
-  const MAP_SCALE = 0.5;
+  // The whole map (and everything drawn on it) at three-quarter size.
+  const MAP_SCALE = 0.75;
   S.group.scale.setScalar(MAP_SCALE);
   S.group.traverse((o) => { if (o.isPoints) o.material.size *= MAP_SCALE; });
   const readout = document.getElementById('readout');
@@ -331,7 +331,7 @@ if (renderer) {
     }
 
     // placement
-    const heroX = wide ? 3.2 : 0, tunX = wide ? -4.0 : 0;
+    const heroX = wide ? 3.8 : 0, tunX = wide ? -4.8 : 0;   // further right on the opening screen, further left beside the steps
     S.group.position.x = lerp(heroX, tunX, e);
     S.group.position.y = wide ? 0 : lerp(0.6, 1.4, e);
     S.group.rotation.y = lerp(-0.5 + 0.08 * Math.sin(time * 0.15), -0.35 + (s / STAGES) * 0.4, e);
@@ -342,7 +342,8 @@ if (renderer) {
     camera.position.copy(camA).lerp(camB, e);
     look.set(lerp(wide ? 0.2 : 0, wide ? -1.2 : 0, e), 0.2, 0);
     camera.lookAt(look);
-    canvas.style.opacity = st.exit.toFixed(3);
+    // Leaving the tuning screen, the map scrolls away with it (and scrolls back) instead of fading out in place.
+    canvas.style.transform = 'translateY(' + ((st.exit - 1) * innerHeight).toFixed(1) + 'px)';
     renderer.render(scene, camera);
 
     // panel
