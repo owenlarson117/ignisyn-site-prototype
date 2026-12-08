@@ -9,7 +9,7 @@
   --ember: #ff5a1f;
   --gold: #ffc36b;
   --cool: #79d3ff;
-  --display: "Syne", system-ui, sans-serif;
+  --display: "Archivo", system-ui, sans-serif;
   --body: "Manrope", system-ui, sans-serif;
   --pad: clamp(16px, 4vw, 48px);
   --max: 1120px;
@@ -34,7 +34,7 @@ a:hover { color: var(--text); }
 
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
 
-h1, h2, h3 { font-family: var(--display); letter-spacing: -0.02em; line-height: 1.1; }
+h1, h2, h3 { font-family: var(--display); font-stretch: 125%; letter-spacing: -0.02em; line-height: 1.1; }
 h1 { font-size: clamp(40px, 7vw, 84px); font-weight: 800; margin: 0 0 20px; letter-spacing: -0.035em; }
 h2 { font-size: clamp(28px, 3.6vw, 40px); font-weight: 700; margin: 0 0 16px; }
 h3 { font-size: 21px; font-weight: 700; margin: 0 0 8px; }
@@ -50,7 +50,7 @@ p { margin: 0 0 14px; }
   border-bottom: 1px solid var(--line);
 }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
-.mark { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-family: var(--display); font-weight: 700; font-size: 19px; }
+.mark { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-family: var(--display); font-stretch: 125%; font-weight: 700; font-size: 19px; }
 .menu { display: flex; align-items: center; gap: 26px; }
 .menu a { color: var(--muted); text-decoration: none; font-size: 15px; }
 .menu a:hover, .menu a[aria-current="page"] { color: var(--text); }
@@ -183,7 +183,7 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .hero.home { min-height: 100svh; display: flex; align-items: flex-end; border-bottom: 0; }
 .hero.home::after { background: radial-gradient(120% 90% at 30% 100%, rgba(10,10,13,.85) 0%, rgba(10,10,13,.35) 55%, rgba(10,10,13,0) 100%), linear-gradient(0deg, var(--bg) 0%, transparent 22%); }
 .hero.home .wrap { width: 100%; max-width: none; padding-bottom: clamp(72px, 13vh, 140px); }
-.brand-title { font-size: clamp(40px, 12.2vw, 210px); line-height: .86; letter-spacing: -0.045em; margin: 0 0 28px; }
+.brand-title { font-size: clamp(28px, 6.1vw, 105px); line-height: .86; letter-spacing: -0.045em; margin: 0 0 28px; }
 .brand-title span { display: block; animation: rise 1.4s cubic-bezier(.16,1,.3,1) both; }
 .brand-title .l2 {
   background: linear-gradient(100deg, var(--ember), var(--gold) 45%, var(--cool) 90%);
@@ -196,6 +196,9 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 @keyframes rise { from { opacity: 0; transform: translateY(40%) skewY(4deg); filter: blur(8px); } }
 @keyframes shift { to { background-position: 100% 0; } }
 @keyframes cue { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(14px); opacity: 0; } 100% { opacity: 0; } }
+
+/* Plain line under a heading. Headings name the thing (h1 = the page, h2 = a section); the pitch goes here. */
+.tagline { font-size: clamp(16px, 1.5vw, 19px); font-weight: 600; color: #cfc9c1; margin: 0 0 16px; }
 
 .kicker { font-size: 13px; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; margin: 0 0 24px; }
 
@@ -260,7 +263,7 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .glance div { flex: 1 1 200px; padding: 16px 20px; }
 .glance div + div { border-left: 1px solid var(--line); }
 .glance dt { font-size: 13px; color: var(--muted); }
-.glance dd { margin: 2px 0 0; font-family: var(--display); font-weight: 700; font-size: 20px; }
+.glance dd { margin: 2px 0 0; font-family: var(--display); font-stretch: 125%; font-weight: 700; font-size: 20px; }
 
 /* Process stages: a line that the dots sit on */
 .stages { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; position: relative; }

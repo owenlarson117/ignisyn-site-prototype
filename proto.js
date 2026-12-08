@@ -1,6 +1,6 @@
 // Ignisyn prototype: the home page built around a 3D fuel (VE) map, RPM x load.
 // Opening screen: the finished map, with a cursor interaction (three modes to compare).
-// Tuning section (pinned): stock -> base map -> log 1 -> revision 1 -> log 2 -> revision 2 -> final.
+// Tuning section (one screen, plays on its own; click a step or use the controls): stock -> base map -> log 1 -> revision 1 -> log 2 -> revision 2 -> final.
 // During the logs the map switches to an error view: cells a drive passed through are coloured
 // by how far fueling was off (red lean, blue rich, green on target), like a correction table.
 import * as THREE from 'three';
@@ -121,6 +121,10 @@ if (renderer) {
   });
   const picker = createPicker(S, camera);
   const cross = createCrosshair(S);
+  // The whole map (and everything drawn on it) at half size.
+  const MAP_SCALE = 0.5;
+  S.group.scale.setScalar(MAP_SCALE);
+  S.group.traverse((o) => { if (o.isPoints) o.material.size *= MAP_SCALE; });
   const readout = document.getElementById('readout');
   let clientX = 0, clientY = 0;
   window.addEventListener('pointermove', (e) => { clientX = e.clientX; clientY = e.clientY; });
@@ -134,11 +138,17 @@ if (renderer) {
   const bar = document.getElementById('stage-bar');
   const legendHeat = document.getElementById('legend-heat'), legendErr = document.getElementById('legend-err'), legendKnock = document.getElementById('legend-knock'), legendName = document.getElementById('legend-name');
   let sSmooth = 0, entrySmooth = 0;
+  // The story runs on a clock, not on scroll. sPlay is the position in stage units.
+  // Clicking a step (or prev/next) plays that step and holds at its end; Play carries on from there.
+  const DUR = [4.5, 5, 7, 5.5, 7, 5.5, 5, 7, 6];   // seconds per step
+  const END = STAGES - 0.001, HOLD = 0.84;         // a held step stops before the next one starts to blend in
+  let sPlay = 0, playing = !reduce, holdStage = -1;
+  const playBtn = document.getElementById('st-play'), prevBtn = document.getElementById('st-prev'), nextBtn = document.getElementById('st-next');
   function scrollState() {
     const r = tuning.getBoundingClientRect();
     return {
       entry: clamp(1 - r.top / innerHeight, 0, 1),
-      s: clamp(-r.top / (r.height - innerHeight), 0, 1) * (STAGES - 0.001),
+      s: sPlay,
       exit: clamp(r.bottom / innerHeight, 0, 1)
     };
   }
@@ -167,8 +177,8 @@ if (renderer) {
     for (let k = 0; k < count; k++) fromY[k] = pos[k * 3 + 1];
     fromC.set(col);
     jump = reduce ? 1 : 0; snap = true;
-    const span = tuning.offsetHeight - innerHeight;
-    window.scrollTo({ top: tuning.offsetTop + span * (stageTarget[i] / STAGES), behavior: 'instant' });
+    holdStage = i;
+    if (reduce) { sPlay = stageTarget[i]; playing = false; } else { sPlay = i + 0.02; playing = true; }
   }
   stageEls.forEach((el, i) => {
     el.tabIndex = 0;
@@ -178,6 +188,15 @@ if (renderer) {
     el.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); goToStage(i); } });
   });
 
+  const curStage = () => Math.floor(clamp(sPlay, 0, END));
+  if (prevBtn) prevBtn.addEventListener('click', () => goToStage(Math.max(0, curStage() - 1)));
+  if (nextBtn) nextBtn.addEventListener('click', () => goToStage(Math.min(STAGES - 1, curStage() + 1)));
+  if (playBtn) playBtn.addEventListener('click', () => {
+    if (playing) { playing = false; return; }
+    if (sPlay >= END - 0.01) goToStage(0);          // finished: start over
+    holdStage = -1; playing = !reduce;
+  });
+
   // height of the map at (u, v): nearest vertex this frame (log dots sit on the surface)
   const mapHeightUV = (u, v) => curH[Math.round(v * S.NZ) * (S.NX + 1) + Math.round(u * S.NX)] * H;
 
@@ -185,6 +204,13 @@ if (renderer) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     if (!reduce) time += dt;
     const st = scrollState();
+    if (playing && st.entry > 0.6 && st.exit > 0.6) {   // only runs while the section is on screen
+      sPlay += dt / DUR[curStage()];
+      const end = holdStage >= 0 ? Math.max(holdStage + HOLD, stageTarget[holdStage]) : END;
+      if (sPlay >= end) { sPlay = end; playing = false; }
+      st.s = sPlay;
+    }
+    if (playBtn) { const t = playing ? 'Pause' : sPlay >= END - 0.01 ? 'Replay' : 'Play'; if (playBtn.textContent !== t) playBtn.textContent = t; }
     const follow = reduce ? 1 : 1 - Math.pow(0.001, dt);
     if (snap) { entrySmooth = st.entry; sSmooth = st.s; snap = false; }   // after a click, no tween through other steps
     entrySmooth += (st.entry - entrySmooth) * follow;

@@ -7,7 +7,7 @@
   <title>Ignisyn Systems (prototype draft)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Manrope:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600;125,700;125,800&family=Manrope:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script>document.documentElement.className = 'js';</script>
   <style>
@@ -32,7 +32,10 @@
     .hud b { color: var(--gold); font-weight: 500; }
 
     /* Pinned tuning story */
-    .p-tuning { height: 520vh; position: relative; }
+    /* One screen each: the stories play on their own instead of being scrolled through */
+    html { scroll-snap-type: y proximity; }
+    .p-hero, .p-tuning, .p-logs { scroll-snap-align: start; }
+    .p-tuning { height: 100vh; position: relative; }
     .pin { position: sticky; top: 0; height: 100vh; display: grid; grid-template-columns: 1.15fr 0.85fr; align-items: center; }
     .pin::after { /* darken behind the stage list so text never fights the map */
       content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
@@ -41,24 +44,27 @@
     .panel { padding: 76px var(--pad) 24px 0; max-width: 520px; }
     .panel .progress { margin: 16px 0; }
     .panel .legend { margin-bottom: 16px; }
-    .panel h2 { font-size: clamp(30px, 3.4vw, 46px); margin-bottom: 18px; }
+    .panel h2 { font-size: clamp(30px, 3.4vw, 46px); margin-bottom: 8px; }
     .status { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; border: 1px solid var(--line-2); border-radius: 999px; padding: 6px 14px; margin-bottom: 24px; background: rgba(10,10,13,.6); }
     .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ember); box-shadow: 0 0 10px var(--ember); animation: blink 1.6s ease-in-out infinite; }
     @keyframes blink { 50% { opacity: .35; } }
-    .stage-list { list-style: none; padding: 0; margin: 0; border-left: 1px solid var(--line-2); }
-    .stage { padding: 5px 0 5px 22px; position: relative; opacity: .38; transition: opacity .5s; }
-    .stage::before { content: ""; position: absolute; left: -1px; top: 0; bottom: 0; width: 2px; background: var(--ember); transform: scaleY(0); transition: transform .5s cubic-bezier(.16,1,.3,1); }
+    .stage-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+    .stage { padding: 5px 12px 5px 18px; position: relative; opacity: .55; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: rgba(10,10,13,.55); transition: opacity .5s, border-color .4s; }
+    .stage::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--ember); transform: scaleY(0); transition: transform .5s cubic-bezier(.16,1,.3,1); }
     .stage h3 { font-size: 16px; margin: 0; }
     .stage p { margin: 0; max-height: 0; overflow: hidden; color: var(--muted); font-size: 15px; transition: max-height .6s cubic-bezier(.16,1,.3,1), margin .6s; }
-    .stage.active { opacity: 1; }
+    .stage.active { opacity: 1; border-color: var(--ember); }
     .stage.active::before { transform: scaleY(1); }
-    .stage.active p { max-height: 120px; margin-top: 6px; }
+    .stage.active p { max-height: 120px; margin: 6px 0 3px; }
     .stage { cursor: pointer; outline: none; }
     .stage:hover, .stage:focus-visible { opacity: .85; }
     .stage.seen h3::after { content: ""; display: inline-block; width: 5px; height: 5px; margin-left: 8px; vertical-align: middle; border-radius: 50%; background: var(--gold); opacity: .8; }
     .stage.active h3::after { content: ""; }
     .stage:focus-visible h3 { text-decoration: underline; text-underline-offset: 4px; }
-    .stage-hint { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
+    .player { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); margin: 12px 0 0; }
+    .mini { font: inherit; font-size: 12px; color: var(--text); background: rgba(10,10,13,.6); border: 1px solid var(--line-2); border-radius: 999px; padding: 4px 12px; min-width: 34px; cursor: pointer; }
+    .mini:hover { border-color: var(--gold); }
+    .player .dim { margin-left: 6px; }
     .progress { height: 2px; background: var(--line); margin: 24px 0; overflow: hidden; border-radius: 2px; }
     #stage-bar { height: 100%; background: linear-gradient(90deg, var(--ember), var(--gold)); transform-origin: left; transform: scaleX(0); }
     .legend { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--muted); letter-spacing: .04em; margin-bottom: 24px; flex-wrap: wrap; }
@@ -67,7 +73,6 @@
     .legend[hidden] { display: none; }
     .key { display: inline-flex; align-items: center; gap: 6px; margin-right: 6px; }
     .key::before { content: ""; width: 10px; height: 10px; border-radius: 2px; background: var(--c); box-shadow: 0 0 8px var(--c); }
-    .p-tuning { height: 980vh; }
     .stage a { color: var(--gold); pointer-events: auto; }
     #readout {
       position: fixed; left: 0; top: 0; z-index: 25; pointer-events: none; opacity: 0;
@@ -80,13 +85,14 @@
     .modes button[aria-pressed="true"] { color: var(--bg); background: var(--gold); }
 
     /* Log analysis */
-    .p-logs { height: 340vh; position: relative; background: var(--bg); border-top: 1px solid var(--line); }
+    .p-logs { height: 100vh; position: relative; background: var(--bg); border-top: 1px solid var(--line); }
     .log-pin { position: sticky; top: 0; height: 100vh; display: grid; grid-template-columns: minmax(0, 420px) 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; padding: 70px var(--pad) 16px; }
     .log-copy h2 { font-size: clamp(28px, 3vw, 40px); margin-bottom: 10px; }
     .log-copy > p { font-size: 15px; margin-bottom: 14px; }
     .report { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
     .report li { display: grid; grid-template-columns: 52px 1fr; gap: 12px; align-items: start; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel);
-      opacity: .18; transform: translateX(-10px); transition: opacity .5s, transform .6s cubic-bezier(.16,1,.3,1), border-color .4s; }
+      opacity: .4; transform: translateX(-10px); transition: opacity .5s, transform .6s cubic-bezier(.16,1,.3,1), border-color .4s; cursor: pointer; }
+    .report li:hover, .report li.sel { border-color: var(--gold); }
     .report li.on { opacity: 1; transform: none; }
     .report b { display: block; font-size: 15px; }
     .report div span { font-size: 13px; color: var(--muted); }
@@ -95,7 +101,7 @@
     .sev.mid { background: rgba(255,138,61,.18); color: #ffad73; }
     .sev.low { background: rgba(195,166,255,.15); color: #c9b3ff; }
     .sev.ok { background: rgba(61,220,151,.14); color: #5fe3a8; }
-    .report-foot { margin-top: 12px; opacity: var(--report, 0); transform: translateY(calc((1 - var(--report, 0)) * 12px)); }
+    .report-foot { margin-top: 12px; opacity: var(--report, 0); transform: translateY(calc((1 - var(--report, 0)) * 12px)); transition: opacity .6s, transform .6s cubic-bezier(.16,1,.3,1); }
 
     .log-viewer { background: #0d0d12; border: 1px solid var(--line-2); border-radius: 16px; padding: 12px 14px 10px; box-shadow: 0 30px 80px rgba(0,0,0,.5); max-height: calc(100vh - 110px); display: flex; flex-direction: column; }
     .log-head, .log-foot { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; padding: 2px 4px 8px; }
@@ -191,8 +197,8 @@
       <div class="pin">
         <div class="spacer"></div>
         <div class="panel">
-          <p class="kicker">Remote tuning</p>
-          <h2>From your map to a finished tune</h2>
+          <h2>Remote tuning</h2>
+          <p class="tagline">From your map to a finished tune</p>
           <div class="status mono"><span id="map-status">Stock map</span></div>
           <ol class="stage-list">
             <li class="stage"><h3>Request</h3><p>You send us your current tune or base map, what's on your K20, and how you want it to drive. Every tune is built to that.</p></li>
@@ -203,9 +209,14 @@
             <li class="stage"><h3>Revision 2</h3><p>Another sweep over everything you've driven so far.</p></li>
             <li class="stage"><h3>Final</h3><p>A last smoothing pass. The map matches your parts and drives the way you asked.</p></li>
             <li class="stage"><h3>Timing</h3><p>We check the knock tables from the same logs. Where it knocked, we pull timing in just those cells and blend it in.</p></li>
-            <li class="stage"><h3>Cam angle</h3><p>We adjust the cam (VTC) table too, for things like a 50&deg; VTC gear. <a href="cam.html">Explore the cam map &rarr;</a></p></li>
+            <li class="stage"><h3>Cam timing</h3><p>We adjust the cam (VTC) table too, for things like a 50&deg; VTC gear. <a href="cam.html">Explore the cam map &rarr;</a></p></li>
           </ol>
-          <p class="stage-hint mono">Click any step to jump back to it.</p>
+          <div class="player mono" role="group" aria-label="Tuning walkthrough controls">
+            <button type="button" class="mini" id="st-prev" aria-label="Previous step">&larr;</button>
+            <button type="button" class="mini" id="st-play">Pause</button>
+            <button type="button" class="mini" id="st-next" aria-label="Next step">&rarr;</button>
+            <span class="dim">or click any step</span>
+          </div>
           <div class="progress"><div id="stage-bar"></div></div>
           <div class="legend mono" id="legend-heat"><span id="legend-name">VE</span><span>low</span><span class="ramp"></span><span>high</span></div>
           <div class="legend mono" id="legend-err" hidden><span class="key" style="--c:#ff4d5e">lean</span><span class="key" style="--c:#3ddc97">on target</span><span class="key" style="--c:#4da6ff">rich</span><span class="key" style="--c:#3a3e4a">not logged</span></div>
@@ -219,8 +230,8 @@
     <section class="p-logs" id="logs">
       <div class="log-pin">
         <div class="log-copy">
-          <p class="kicker">Log analysis</p>
-          <h2>Send a log. Get a report.</h2>
+          <h2>Log analysis</h2>
+          <p class="tagline">Send a log. Get a report.</p>
           <p class="muted">Upload a datalog and we go through it channel by channel: fueling against target, knock, timing, temperatures. You get back what we found and what we'd change.</p>
           <ol class="report">
             <li data-id="lean"><span class="sev high">Fix</span><div><b>Lean at 6,100&ndash;6,600 rpm</b><span>13.6 AFR against a 12.8 target. Add fuel in those cells.</span></div></li>
@@ -237,7 +248,7 @@
             <span class="file">3rd_gear_pull.csv</span><span class="dim">25 Hz &middot; K20 &middot; 6.4 s</span>
           </div>
           <svg id="log-svg" role="img" aria-label="Datalog of a wide open throttle pull in third gear: RPM, air-fuel ratio, ignition timing and intake air temperature"></svg>
-          <div class="log-foot mono"><span id="log-readout">0.00 s</span><span class="dim">hover to scrub</span></div>
+          <div class="log-foot mono"><span id="log-readout">0.00 s</span><span><span class="dim">hover to scrub</span> <button type="button" class="mini" id="log-play">Pause</button></span></div>
         </div>
       </div>
     </section>

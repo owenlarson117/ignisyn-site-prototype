@@ -1,6 +1,6 @@
 // Ignisyn prototype: log analysis section.
-// A simulated K20 datalog (a WOT pull in 3rd) draws itself as you scroll. Findings pin onto
-// the traces as the playhead reaches them and collect into a report list. Hover to scrub.
+// A simulated K20 datalog (a WOT pull in 3rd) draws itself on its own once it's on screen. Findings pin onto
+// the traces as the playhead reaches them and collect into a report list. Click a finding to jump to it; hover to scrub.
 // All numbers are illustrative.
 
 const sec = document.getElementById('logs');
@@ -101,17 +101,36 @@ if (sec && svg) {
   });
   svg.addEventListener('pointerleave', () => { scrubT = null; });
 
-  let prog = 0, last = performance.now();
+  // Plays on a clock. Clicking a finding stops playback and moves the playhead to it.
+  const DUR = 8;                                     // seconds for the whole pull
+  let pt = reduce ? 1 : 0, playing = !reduce, finished = reduce, sel = null;
+  let prog = reduce ? 1 : 0, last = performance.now();
+  const playBtn = document.getElementById('log-play');
+  reportItems.forEach((li) => {
+    const f = findings.find((x) => x.id === li.dataset.id);
+    if (!f) return;
+    li.tabIndex = 0; li.setAttribute('role', 'button');
+    const go = () => { playing = false; sel = f.id; pt = Math.min(1, f.frac + 0.04); };
+    li.addEventListener('click', go);
+    li.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(); } });
+  });
+  if (playBtn) playBtn.addEventListener('click', () => {
+    if (playing) { playing = false; return; }
+    if (pt >= 1 || finished) { pt = 0; prog = 0; finished = false; }
+    sel = null; playing = true;
+  });
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     const r = sec.getBoundingClientRect();
-    const p = clamp(-r.top / (r.height - innerHeight), 0, 1);
-    const target = smooth(0.02, 0.7, p);                    // traces finish drawing at 70%; the rest is the report
-    prog += (target - prog) * (reduce ? 1 : 1 - Math.pow(0.002, dt));
-    const xHead = lerp(X0, X1, prog);
+    const inView = r.top < innerHeight * 0.4 && r.bottom > innerHeight * 0.6;
+    if (playing && inView) { pt = Math.min(1, pt + dt / DUR); if (pt >= 1) { playing = false; finished = true; } }
+    prog += (pt - prog) * (reduce ? 1 : 1 - Math.pow(0.002, dt));
+    if (playBtn) { const t = playing ? 'Pause' : finished || pt >= 1 ? 'Replay' : 'Play'; if (playBtn.textContent !== t) playBtn.textContent = t; }
+    const drawn = finished ? 1 : prog;                       // once it has played through, the traces stay drawn
+    const xHead = lerp(X0, X1, drawn);
     clipRect.setAttribute('width', xHead.toFixed(1));
     // scrubbing is limited to the part of the log that's been drawn
-    const tShow = scrubT != null ? Math.min(scrubT, prog * T) : prog * T;
+    const tShow = scrubT != null ? Math.min(scrubT, drawn * T) : prog * T;
     const xs = xOf(tShow);
     head.setAttribute('x1', xs); head.setAttribute('x2', xs);
     head.classList.toggle('scrubbing', scrubT != null);
@@ -121,14 +140,14 @@ if (sec && svg) {
         (row.tgt ? ' / ' + row.tgt.toFixed(1) : '') + ' · ign ' + row.ign.toFixed(1) + '° · IAT ' + row.iat.toFixed(0) + '°C';
       if (readout.textContent !== txt) readout.textContent = txt;
     }
-    findings.forEach((f) => f.g.classList.toggle('on', prog >= f.frac - 0.005));
+    findings.forEach((f) => f.g.classList.toggle('on', finished || prog >= f.frac - 0.005));
     // report list: each item appears with its pin; at the end the whole report settles in
-    const done = smooth(0.72, 0.85, p);
     reportItems.forEach((li) => {
       const f = findings.find((x) => x.id === li.dataset.id);
-      li.classList.toggle('on', f && prog >= f.frac - 0.005);
+      li.classList.toggle('on', !!f && (finished || prog >= f.frac - 0.005));
+      li.classList.toggle('sel', !!f && sel === f.id);
     });
-    sec.style.setProperty('--report', done.toFixed(3));
+    sec.style.setProperty('--report', finished ? 1 : 0);
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
