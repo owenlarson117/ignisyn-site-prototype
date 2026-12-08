@@ -32,10 +32,10 @@ if (renderer) {
   // Bolt-ons (intake, header, cam gear) move more air than the base assumes, so most of the
   // map reads lean. Top-end WOT is kept rich in the base on purpose, so it reads rich.
   const topWot = (u, v) => smooth(0.62, 0.8, u) * smooth(0.82, 0.95, v);
-  // fraction off: about 4-8% lean across the map, about 4% rich at top-end WOT
+  // fraction off: about 5-10% lean across the map, about 6% rich at top-end WOT
   const errFrac = (u, v) => {
-    const lean = -(0.055 + 0.018 * Math.sin(u * 4.2 + 0.6) * Math.cos(v * 3.1));
-    return lerp(lean, 0.04, topWot(u, v));
+    const lean = -(0.075 + 0.025 * Math.sin(u * 4.2 + 0.6) * Math.cos(v * 3.1));
+    return lerp(lean, 0.06, topWot(u, v));
   };
   const err0 = new Float32Array(count);
   for (let k = 0; k < count; k++) err0[k] = errFrac(U[k], V[k]) * trueMap(U[k], V[k]);
@@ -266,7 +266,7 @@ if (renderer) {
         r = lerp(r, DIM.r, errView); g = lerp(g, DIM.g, errView); b = lerp(b, DIM.b, errView);
         if (seen1 || seen2) {
           const pct = err / tru;                                   // fraction off
-          const mag = clamp(Math.abs(pct) / 0.06, 0, 1);
+          const mag = clamp(Math.abs(pct) / 0.09, 0, 1);
           tmp.copy(OK).lerp(pct < 0 ? LEAN : RICH, smooth(0.15, 0.6, mag));
           r = lerp(r, tmp.r, errView); g = lerp(g, tmp.g, errView); b = lerp(b, tmp.b, errView);
           errSum += Math.abs(pct); errN++;
