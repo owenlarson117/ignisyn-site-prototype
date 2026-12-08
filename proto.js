@@ -153,11 +153,14 @@ if (renderer) {
     };
   }
 
-  let wide = true;
+  let wide = true, ar = 1;   // ar: window shape against the 16:10 the layout was drawn at
   function resize() {
     renderer.setSize(innerWidth, innerHeight, false);
     camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
     wide = innerWidth > 820;
+    ar = clamp(innerWidth / innerHeight / 1.6, 0.6, 1.4);
+    // a narrower window has less room beside the text, so the map shrinks with it
+    S.group.scale.setScalar(MAP_SCALE * (wide ? Math.min(1, ar) : 1));
   }
   window.addEventListener('resize', resize); resize();
 
@@ -331,7 +334,7 @@ if (renderer) {
     }
 
     // placement
-    const heroX = wide ? 3.8 : 0, tunX = wide ? -4.8 : 0;   // further right on the opening screen, further left beside the steps
+    const heroX = wide ? 3.8 * ar : 0, tunX = wide ? -4.8 * ar : 0;   // further right on the opening screen, further left beside the steps
     S.group.position.x = lerp(heroX, tunX, e);
     S.group.position.y = wide ? 0 : lerp(0.6, 1.4, e);
     S.group.rotation.y = lerp(-0.5 + 0.08 * Math.sin(time * 0.15), -0.35 + (s / STAGES) * 0.4, e);

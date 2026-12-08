@@ -8,13 +8,25 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600;125,700;125,800&family=Manrope:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
   <script>document.documentElement.className = 'js';</script>
+  <script>
+    // Scale the three full-screen panels with the window (designed at 1440 x 900), so they fit a short
+    // laptop window and fill a big monitor instead of staying one fixed pixel size.
+    (function () {
+      function fit() {
+        var k = innerWidth > 900 ? Math.max(0.55, Math.min(innerWidth / 1440, innerHeight / 900, 2)) : 1;
+        document.documentElement.style.setProperty('--k', k.toFixed(3));
+      }
+      fit(); addEventListener('resize', fit);
+    })();
+  </script>
   <style>
     #gl { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; z-index: 0; pointer-events: none; }
     .no-gl #gl { display: none; }
     main, .foot { position: relative; z-index: 1; }
     .mono { font-family: "IBM Plex Mono", monospace; }
+    .p-hero .brand-title, .p-hero .lede, .p-hero .actions, .hud, .panel, .log-copy, .log-head, .log-foot { zoom: var(--k, 1); }
 
     /* Opening screen */
     .p-hero { min-height: 100svh; display: flex; align-items: flex-end; position: relative; }
@@ -89,7 +101,7 @@
 
     /* Log analysis */
     .p-logs { height: 100vh; position: relative; background: var(--bg); border-top: 1px solid var(--line); }
-    .log-pin { position: sticky; top: 0; height: 100vh; display: grid; grid-template-columns: minmax(0, 420px) 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; padding: 70px var(--pad) 16px; }
+    .log-pin { position: sticky; top: 0; height: 100vh; display: grid; grid-template-columns: minmax(0, calc(420px * var(--k, 1))) 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; padding: 70px var(--pad) 16px; }
     .log-copy h2 { font-size: clamp(28px, 3vw, 40px); margin-bottom: 10px; }
     .log-copy > p { font-size: 15px; margin-bottom: 14px; }
     .report { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
@@ -273,8 +285,8 @@
     <a href="cam.html" style="margin-left:6px;color:var(--gold)">Cam prototype &rarr;</a>
   </div>
 
-  <script src="site.js?v=8"></script>
-  <script type="module" src="proto.js?v=8"></script>
-  <script src="logs.js?v=8"></script>
+  <script src="site.js?v=9"></script>
+  <script type="module" src="proto.js?v=9"></script>
+  <script src="logs.js?v=9"></script>
 </body>
 </html>
