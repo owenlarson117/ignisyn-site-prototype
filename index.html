@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600;125,700;125,800&family=Manrope:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
   <script>document.documentElement.className = 'js';</script>
   <style>
     #gl { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; z-index: 0; pointer-events: none; }
@@ -44,6 +44,9 @@
     .panel { padding: 76px var(--pad) 24px 0; max-width: 520px; }
     .panel .progress { margin: 16px 0; }
     .panel .legend { margin-bottom: 16px; }
+    .panel-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn.light { background: linear-gradient(90deg, #ffb35c, #ffe2b0); }   /* same fade, lighter end of the orange */
+    .btn.light:hover { box-shadow: 0 6px 24px rgba(255, 195, 107, 0.3); }
     .panel h2 { font-size: clamp(30px, 3.4vw, 46px); margin-bottom: 8px; }
     .status { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; border: 1px solid var(--line-2); border-radius: 999px; padding: 6px 14px; margin-bottom: 24px; background: rgba(10,10,13,.6); }
     .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ember); box-shadow: 0 0 10px var(--ember); animation: blink 1.6s ease-in-out infinite; }
@@ -221,7 +224,10 @@
           <div class="legend mono" id="legend-heat"><span id="legend-name">VE</span><span>low</span><span class="ramp"></span><span>high</span></div>
           <div class="legend mono" id="legend-err" hidden><span class="key" style="--c:#ff4d5e">lean</span><span class="key" style="--c:#3ddc97">on target</span><span class="key" style="--c:#4da6ff">rich</span><span class="key" style="--c:#3a3e4a">not logged</span></div>
           <div class="legend mono" id="legend-knock" hidden><span class="key" style="--c:#ff3b3b">knock event</span><span>from log 2</span></div>
-          <a class="btn" href="contact.html?service=tune">Start a tune request</a>
+          <div class="panel-actions">
+            <a class="btn" href="tuning.html">Read more</a>
+            <a class="btn light" href="contact.html?service=tune">Start a tune request</a>
+          </div>
         </div>
       </div>
     </section>
@@ -266,8 +272,8 @@
     <a href="cam.html" style="margin-left:6px;color:var(--gold)">Cam prototype &rarr;</a>
   </div>
 
-  <script src="site.js?v=4"></script>
-  <script type="module" src="proto.js?v=4"></script>
-  <script src="logs.js?v=4"></script>
+  <script src="site.js?v=5"></script>
+  <script type="module" src="proto.js?v=5"></script>
+  <script src="logs.js?v=5"></script>
 </body>
 </html>
