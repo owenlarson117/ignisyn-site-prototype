@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600;125,700;125,800&family=Manrope:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
   <script>document.documentElement.className = 'js';</script>
   <style>
     #gl { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; z-index: 0; pointer-events: none; }
@@ -104,7 +104,7 @@
     .sev.mid { background: rgba(255,138,61,.18); color: #ffad73; }
     .sev.low { background: rgba(195,166,255,.15); color: #c9b3ff; }
     .sev.ok { background: rgba(61,220,151,.14); color: #5fe3a8; }
-    .report-foot { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; opacity: var(--report, 0); transform: translateY(calc((1 - var(--report, 0)) * 12px)); transition: opacity .6s, transform .6s cubic-bezier(.16,1,.3,1); }
+    .report-foot { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }   /* always there, not held back until the log finishes */
 
     .log-viewer { background: #0d0d12; border: 1px solid var(--line-2); border-radius: 16px; padding: 12px 14px 10px; box-shadow: 0 30px 80px rgba(0,0,0,.5); max-height: calc(100vh - 110px); display: flex; flex-direction: column; }
     .log-head, .log-foot { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; padding: 2px 4px 8px; }
@@ -273,8 +273,8 @@
     <a href="cam.html" style="margin-left:6px;color:var(--gold)">Cam prototype &rarr;</a>
   </div>
 
-  <script src="site.js?v=6"></script>
-  <script type="module" src="proto.js?v=6"></script>
-  <script src="logs.js?v=6"></script>
+  <script src="site.js?v=7"></script>
+  <script type="module" src="proto.js?v=7"></script>
+  <script src="logs.js?v=7"></script>
 </body>
 </html>

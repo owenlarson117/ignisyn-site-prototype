@@ -147,7 +147,6 @@ if (sec && svg) {
       li.classList.toggle('on', !!f && (finished || prog >= f.frac - 0.005));
       li.classList.toggle('sel', !!f && sel === f.id);
     });
-    sec.style.setProperty('--report', finished ? 1 : 0);
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
