@@ -3,13 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="alternate" hreflang="en" href="https://owenlarson117.github.io/ignisyn-site-prototype/tuning.html">
+  <link rel="alternate" hreflang="ja" href="https://owenlarson117.github.io/ignisyn-site-prototype/ja/tuning.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#0a0a0d">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ignisyn Systems">
+  <meta property="og:title" content="Remote tuning | Ignisyn Systems">
+  <meta property="og:description" content="Bespoke remote tunes for Honda K20s on Hondata KPro, built around how you want your car to drive, plus datalog reviews.">
+  <meta property="og:url" content="https://owenlarson117.github.io/ignisyn-site-prototype/tuning.html">
+  <meta property="og:image" content="https://owenlarson117.github.io/ignisyn-site-prototype/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <title>Remote tuning | Ignisyn Systems</title>
   <meta name="description" content="Remote tuning from Ignisyn Systems.">
   <meta name="robots" content="noindex, nofollow">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600;125,700;125,800&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=10">
   <script>document.documentElement.className = 'js';</script>
 </head>
 <body>
@@ -26,7 +40,7 @@
       <nav id="menu" class="menu" aria-label="Main">
         <a href="tuning.html" aria-current="page">Remote tuning</a>
         <a href="logs.html">Log analysis</a>
-        <a href="news.html">News</a>
+        <a class="lang" href="ja/tuning.html" lang="ja" hreflang="ja">日本語</a>
         <a class="btn" href="contact.html">Get a quote</a>
       </nav>
     </div>
@@ -41,9 +55,9 @@
         <div class="actions"><a class="btn" href="contact.html?service=tune">Start a tune request</a><a class="btn ghost" href="#faq">Questions</a></div>
         <!-- PLACEHOLDERS: fill in real numbers -->
         <dl class="glance">
-          <div><dt>Starting at</dt><dd>[$ price]</dd></div>
-          <div><dt>Reply per revision</dt><dd>[e.g. 1&ndash;2 business days]</dd></div>
-          <div><dt>Revisions included</dt><dd>[e.g. unlimited for 90 days]</dd></div>
+          <div><dt>Starting at</dt><dd>$450</dd></div>
+          <div><dt>Reply per revision</dt><dd>A few days</dd></div>
+          <div><dt>Revisions included</dt><dd>3 rounds</dd></div>
         </dl>
       </div>
     </section>
@@ -88,13 +102,12 @@
       <div class="wrap">
         <p class="kicker">Supported platforms</p>
         <h2>What we tune</h2>
-        <!-- PLACEHOLDER rows: replace with your real platforms -->
         <div class="table-wrap">
           <table class="matrix">
             <thead><tr><th>Platform</th><th>Hardware / software</th><th>Remote tune</th><th>Log review</th></tr></thead>
             <tbody>
-              <tr><td>Honda K20 [list variants / cars]</td><td>[Tuning software you use]</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
-              <tr><td>Other port-injected K-series (K24 and others)</td><td>[Tuning software you use]</td><td class="no">Ask us</td><td class="no">Ask us</td></tr>
+              <tr><td>Honda K20 (Integra Type R, Civic Type R, RSX, Civic Si and more)</td><td>Hondata KPro4 with KManager</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+              <tr><td>Other port-injected K-series (K24 and others)</td><td>Hondata KPro4 with KManager</td><td class="no">Ask us</td><td class="no">Ask us</td></tr>
             </tbody>
           </table>
         </div>
@@ -108,11 +121,12 @@
         <p class="kicker">The fine print, up front</p>
         <h2>Revisions and policy</h2>
         <div class="policy">
-          <div><h3>Revisions</h3><p>[How many, and for how long]</p></div>
-          <div><h3>Turnaround</h3><p>[Reply time per revision; priority option if any]</p></div>
-          <div><h3>Changing your setup later</h3><p>[What a re-tune costs after new parts]</p></div>
-          <div><h3>Refunds</h3><p>[Your refund policy, in plain words]</p></div>
+          <div><h3>Revisions</h3><p>Three rounds are included. One round is a set of logs from you and an updated tune from us. Need more? Ask us.</p></div>
+          <div><h3>Turnaround</h3><p>A few days per round. We look at logs from more than one drive before changing anything, so this isn't a 24-hour turnaround.</p></div>
+          <div><h3>Changing your setup later</h3><p>A re-tune after new parts starts at $125. We start from your current tune, not from scratch.</p></div>
+          <div><h3>Refunds</h3><p>If we can't finish your tune, we put the car back on the tune it came in on and refund you.</p></div>
         </div>
+        <p class="muted" style="margin-top:16px">Prices are in US dollars.</p>
       </div>
     </section>
 
@@ -122,11 +136,11 @@
         <p class="kicker">FAQ</p>
         <h2>Questions people ask</h2>
         <div class="faq">
-          <details><summary>What do I need before I start?</summary><p>[Your answer: hardware, laptop, cable, etc.]</p></details>
-          <details><summary>How long does a full tune take?</summary><p>[Your answer]</p></details>
+          <details><summary>What do I need before I start?</summary><p>A Hondata KPro4, a laptop with KManager, and a wideband O2 sensor that logs into KPro. If your current tune is locked by another tuner, we can't open it, so check that first.</p></details>
+          <details><summary>How long does a full tune take?</summary><p>It depends on how often you can drive. Each round needs a few days of logs, so plan on a few weeks from request to final tune.</p></details>
           <details><summary>What do I log, and how?</summary><p>We send a list of channels with your base map. See <a href="logs.html">Log analysis</a> for file formats.</p></details>
-          <details><summary>Is it safe for my engine?</summary><p>[Your answer]</p></details>
-          <details><summary>What if I change parts later?</summary><p>[Your answer]</p></details>
+          <details><summary>Is it safe for my engine?</summary><p>Every change is checked against your logged wideband before it's final. If a change doesn't check out, you go back to your last good tune.</p></details>
+          <details><summary>What if I change parts later?</summary><p>Tell us what changed and send new logs. We pick up from the tune you're running.</p></details>
         </div>
       </div>
     </section>
@@ -142,11 +156,11 @@
   <footer class="foot">
     <div class="wrap">
       <span>&copy; <span id="year">2026</span> Ignisyn Systems</span>
-      <span><a href="tuning.html">Remote tuning</a> &middot; <a href="logs.html">Log analysis</a> &middot; <a href="news.html">News</a> &middot; <a href="mailto:hello@ignisyn-systems.com">hello@ignisyn-systems.com</a></span>
+      <span><a href="tuning.html">Remote tuning</a> &middot; <a href="logs.html">Log analysis</a> &middot; <a href="mailto:hello@ignisyn-systems.com">hello@ignisyn-systems.com</a></span>
     </div>
   </footer>
   <div class="draft-tag" role="note">Prototype draft &middot; not the live site</div>
-  <script src="flow.js"></script>
-  <script src="site.js"></script>
+  <script src="flow.js?v=10"></script>
+  <script src="site.js?v=10"></script>
 </body>
 </html>

@@ -3,13 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="alternate" hreflang="en" href="https://owenlarson117.github.io/ignisyn-site-prototype/logs.html">
+  <link rel="alternate" hreflang="ja" href="https://owenlarson117.github.io/ignisyn-site-prototype/ja/logs.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#0a0a0d">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ignisyn Systems">
+  <meta property="og:title" content="Log analysis | Ignisyn Systems">
+  <meta property="og:description" content="Bespoke remote tunes for Honda K20s on Hondata KPro, built around how you want your car to drive, plus datalog reviews.">
+  <meta property="og:url" content="https://owenlarson117.github.io/ignisyn-site-prototype/logs.html">
+  <meta property="og:image" content="https://owenlarson117.github.io/ignisyn-site-prototype/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <title>Log analysis | Ignisyn Systems</title>
   <meta name="description" content="Datalog analysis from Ignisyn Systems.">
   <meta name="robots" content="noindex, nofollow">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600;125,700;125,800&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=10">
   <script>document.documentElement.className = 'js';</script>
 </head>
 <body>
@@ -26,7 +40,7 @@
       <nav id="menu" class="menu" aria-label="Main">
         <a href="tuning.html">Remote tuning</a>
         <a href="logs.html" aria-current="page">Log analysis</a>
-        <a href="news.html">News</a>
+        <a class="lang" href="ja/logs.html" lang="ja" hreflang="ja">日本語</a>
         <a class="btn" href="contact.html">Get a quote</a>
       </nav>
     </div>
@@ -41,8 +55,8 @@
         <div class="actions"><a class="btn" href="contact.html?service=logs">Upload logs</a></div>
         <!-- PLACEHOLDERS: fill in real numbers -->
         <dl class="glance">
-          <div><dt>Price</dt><dd>[$ fixed price]</dd></div>
-          <div><dt>Turnaround</dt><dd>[e.g. 2 business days]</dd></div>
+          <div><dt>Price</dt><dd>$59 (3 for $149)</dd></div>
+          <div><dt>Turnaround</dt><dd>2 business days</dd></div>
           <div><dt>You get</dt><dd>A written report</dd></div>
         </dl>
       </div>
@@ -70,7 +84,7 @@
             <li>Log the problem when it happens, not just a cruise around the block.</li>
             <li>Name files so we can tell them apart, e.g. <code>pull-3rd-gear.csv</code>.</li>
             <li>CSV or your logger's own format is fine. Zip lots of files together.</li>
-            <li>Max [size] per upload. Bigger than that? Email us for a link.</li>
+            <li>Big files? Zip them first.</li>
             <li>Tuning with us already? Add your request number so it lands in the right place.</li>
           </ol>
         </div>
@@ -83,8 +97,8 @@
         <h2>What to log, by platform</h2>
         <div class="faq">
           <!-- PLACEHOLDERS: one entry per logger/platform with its channel list -->
-          <details><summary>[Logger / platform 1]</summary><p>[Channels to record, sample rate, file format]</p></details>
-          <details><summary>[Logger / platform 2]</summary><p>[Channels to record, sample rate, file format]</p></details>
+          <details><summary>Hondata KPro4 (KManager)</summary><p>Record a datalog in KManager with your wideband connected and send the .kdl file as it is. Log at least RPM, MAP, throttle, wideband AFR, ignition timing, knock retard, cam angle, intake air and coolant temperature.</p></details>
+          <details><summary>Other loggers (FlashPro, KTuner and others)</summary><p>Export a CSV with the same channels where your logger has them, and tell us which logger it came from.</p></details>
           <details><summary>Not sure what to log?</summary><p>Send what you have and tell us the logger. We'll tell you what to add.</p></details>
         </div>
       </div>
@@ -101,11 +115,11 @@
   <footer class="foot">
     <div class="wrap">
       <span>&copy; <span id="year">2026</span> Ignisyn Systems</span>
-      <span><a href="tuning.html">Remote tuning</a> &middot; <a href="logs.html">Log analysis</a> &middot; <a href="news.html">News</a> &middot; <a href="mailto:hello@ignisyn-systems.com">hello@ignisyn-systems.com</a></span>
+      <span><a href="tuning.html">Remote tuning</a> &middot; <a href="logs.html">Log analysis</a> &middot; <a href="mailto:hello@ignisyn-systems.com">hello@ignisyn-systems.com</a></span>
     </div>
   </footer>
   <div class="draft-tag" role="note">Prototype draft &middot; not the live site</div>
-  <script src="flow.js"></script>
-  <script src="site.js"></script>
+  <script src="flow.js?v=10"></script>
+  <script src="site.js?v=10"></script>
 </body>
 </html>

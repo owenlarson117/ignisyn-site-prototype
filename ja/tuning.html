@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="alternate" hreflang="en" href="https://owenlarson117.github.io/ignisyn-site-prototype/tuning.html">
+  <link rel="alternate" hreflang="ja" href="https://owenlarson117.github.io/ignisyn-site-prototype/ja/tuning.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <meta name="theme-color" content="#0a0a0d">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="Ignisyn Systems">
+  <meta property="og:title" content="リモートチューニング | Ignisyn Systems">
+  <meta property="og:description" content="Honda K20向け、Hondata KProを使ったオーダーメイドのリモートチューニングとデータログ解析。">
+  <meta property="og:url" content="https://owenlarson117.github.io/ignisyn-site-prototype/ja/tuning.html">
+  <meta property="og:image" content="https://owenlarson117.github.io/ignisyn-site-prototype/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>リモートチューニング | Ignisyn Systems</title>
+  <meta name="description" content="Honda K20向け、Hondata KProを使ったオーダーメイドのリモートチューニングとデータログ解析。">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600;125,700;125,800&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=10">
+  <script>document.documentElement.className = 'js';</script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="mark" href="index.html">
+        <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+          <defs><linearGradient id="g" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff4d1a"/><stop offset="1" stop-color="#ffc36b"/></linearGradient></defs>
+          <path d="M16 3c3 5 8 8 8 15a8 8 0 0 1-16 0c0-4 2-6 4-8 0 3 1 5 3 6-1-5 0-9 1-13z" fill="url(#g)"/>
+        </svg>
+        <span>Ignisyn Systems</span>
+      </a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="menu">メニュー</button>
+      <nav id="menu" class="menu" aria-label="メイン">
+        <a href="tuning.html" aria-current="page">リモートチューニング</a>
+        <a href="logs.html">ログ解析</a>
+        <a class="lang" href="../tuning.html" lang="en" hreflang="en">English</a>
+        <a class="btn" href="contact.html">見積もり依頼</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+
+    <section class="hero small">
+      <canvas aria-hidden="true"></canvas>
+      <div class="wrap">
+        <h1>リモートチューニング</h1>
+        <p class="lede">Honda K20のための、オーダーメイドのリモートチューニング。クルマの仕様と望む走りを教えていただければ、吸気系からカムギアまで、それに合わせてチューンを作ります。</p>
+        <div class="actions"><a class="btn" href="contact.html?service=tune">チューニングを依頼する</a><a class="btn ghost" href="#faq">よくある質問</a></div>
+        <!-- PLACEHOLDERS: fill in real numbers -->
+        <dl class="glance">
+          <div><dt>料金</dt><dd>$450〜</dd></div>
+          <div><dt>修正ごとの返信</dt><dd>数日</dd></div>
+          <div><dt>含まれる修正</dt><dd>3回</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- DRAFT copy: examples of requests -->
+    <section class="section">
+      <div class="wrap two-col">
+        <div>
+          <p class="kicker">オーダーメイド</p>
+          <h2>あなたが望む走りに合わせて</h2>
+          <p class="muted">既製のマップはありません。クルマに求めることを教えていただき、そのとおりにチューニングし、しっくりくるまでログをもとに仕上げていきます。</p>
+        </div>
+        <div>
+          <p class="kicker">よくあるご要望</p>
+          <ul class="list">
+            <li>よりシャープなアクセルレスポンス</li>
+            <li>普段使いのための中速トルク</li>
+            <li>リミッターまで力強く回る</li>
+            <li>なめらかで静かな巡航</li>
+            <li>サーキット走行に耐えるセッティング</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- DRAFT: check these stages match how you actually run a remote tune -->
+    <section class="section">
+      <div class="wrap">
+        <p class="kicker">流れ</p>
+        <h2>ご依頼から完成まで</h2>
+        <ol class="stages">
+          <li><span class="dot"></span><h3>ご依頼</h3><p>今のチューンかベースマップ、パーツ、燃料、望む走りをお送りください。対応できるか確認し、お見積もりします。</p></li>
+          <li><span class="dot"></span><h3>ベースマップ</h3><p>パーツに合わせたベースマップと、記録してほしい項目のリストをお送りします。</p></li>
+          <li><span class="dot"></span><h3>ログ</h3><p>書き込んで走り、気づいたことと一緒にログをアップロードしてください。</p></li>
+          <li><span class="dot"></span><h3>修正</h3><p>ログをもとに調整します。アップロードはすべて依頼番号と修正番号にひも付けて管理します。</p></li>
+          <li><span class="dot"></span><h3>完成</h3><p>ご希望どおりに走る完成したチューンと、変更内容のまとめをお渡しします。</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <p class="kicker">対応エンジン</p>
+        <h2>チューニング対象</h2>
+        <div class="table-wrap">
+          <table class="matrix">
+            <thead><tr><th>エンジン</th><th>ハードウェア / ソフトウェア</th><th>リモートチューン</th><th>ログ解析</th></tr></thead>
+            <tbody>
+              <tr><td>Honda K20（インテグラ タイプR、シビック タイプR、RSX、シビックSiなど）</td><td>Hondata KPro4 + KManager</td><td class="yes">対応</td><td class="yes">対応</td></tr>
+              <tr><td>その他のポート噴射Kシリーズ（K24など）</td><td>Hondata KPro4 + KManager</td><td class="no">ご相談ください</td><td class="no">ご相談ください</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted" style="margin-top:16px">現在はK20が中心です。K24などその他のポート噴射Kシリーズにも対応できる場合があります。お使いのエンジンについては<a href="contact.html?service=other">お問い合わせ</a>ください。</p>
+      </div>
+    </section>
+
+    <!-- PLACEHOLDERS: fill in your real terms -->
+    <section class="section">
+      <div class="wrap">
+        <p class="kicker">大事なことは先に</p>
+        <h2>修正回数と規定</h2>
+        <div class="policy">
+          <div><h3>修正回数</h3><p>3回の修正が含まれます。1回とは、お客様からのログ1セットと、それをもとにした更新チューンのことです。追加はご相談ください。</p></div>
+          <div><h3>所要日数</h3><p>1回あたり数日です。変更の前に複数回の走行ログを確認するため、24時間対応ではありません。</p></div>
+          <div><h3>あとで仕様を変えたとき</h3><p>パーツ変更後の再チューンは$125〜です。ゼロからではなく、今のチューンから始めます。</p></div>
+          <div><h3>返金</h3><p>チューンを完成できなかった場合は、元のチューンに戻したうえで返金します。</p></div>
+        </div>
+        <p class="muted" style="margin-top:16px">料金はすべて米ドルです。</p>
+      </div>
+    </section>
+
+    <!-- PLACEHOLDER answers -->
+    <section class="section" id="faq">
+      <div class="wrap">
+        <p class="kicker">FAQ</p>
+        <h2>よくある質問</h2>
+        <div class="faq">
+          <details><summary>始める前に何が必要ですか？</summary><p>Hondata KPro4、KManagerが入ったノートPC、KProにログを取れるワイドバンドO2センサー（A/F計）が必要です。今のチューンが他のチューナーによってロックされていると開けないため、事前にご確認ください。</p></details>
+          <details><summary>完成までどのくらいかかりますか？</summary><p>どれだけ走れるかによります。1回ごとに数日分のログが必要なので、ご依頼から完成まで数週間を見込んでください。</p></details>
+          <details><summary>何をどうやって記録すればいいですか？</summary><p>ベースマップと一緒に記録項目のリストをお送りします。ファイル形式は<a href="logs.html">ログ解析</a>のページをご覧ください。</p></details>
+          <details><summary>エンジンに安全ですか？</summary><p>すべての変更は、記録されたワイドバンドの値で確認してから確定します。確認が取れない変更は、直前の問題ないチューンに戻します。</p></details>
+          <details><summary>あとでパーツを変えたら？</summary><p>変更内容と新しいログを送ってください。今お使いのチューンから続けます。</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="wrap">
+        <h2>始めましょう</h2>
+        <div class="actions"><a class="btn" href="contact.html?service=tune">チューニングを依頼する</a><a class="btn ghost" href="mailto:hello@ignisyn-systems.com">hello@ignisyn-systems.com</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>&copy; <span id="year">2026</span> Ignisyn Systems</span>
+      <span><a href="tuning.html">リモートチューニング</a> &middot; <a href="logs.html">ログ解析</a> &middot; <a href="mailto:hello@ignisyn-systems.com">hello@ignisyn-systems.com</a></span>
+    </div>
+  </footer>
+  <div class="draft-tag" role="note">Prototype draft &middot; not the live site</div>
+  <script src="../flow.js?v=10"></script>
+  <script src="../site.js?v=10"></script>
+</body>
+</html>

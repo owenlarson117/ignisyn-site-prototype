@@ -3,12 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="alternate" hreflang="en" href="https://owenlarson117.github.io/ignisyn-site-prototype/index.html">
+  <link rel="alternate" hreflang="ja" href="https://owenlarson117.github.io/ignisyn-site-prototype/ja/index.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#0a0a0d">
+  <meta name="description" content="Bespoke remote tunes for Honda K20s on Hondata KPro, built around how you want your car to drive, plus datalog reviews.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ignisyn Systems">
+  <meta property="og:title" content="Ignisyn Systems | Remote K20 tuning and log analysis">
+  <meta property="og:description" content="Bespoke remote tunes for Honda K20s on Hondata KPro, built around how you want your car to drive, plus datalog reviews.">
+  <meta property="og:url" content="https://owenlarson117.github.io/ignisyn-site-prototype/index.html">
+  <meta property="og:image" content="https://owenlarson117.github.io/ignisyn-site-prototype/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="robots" content="noindex, nofollow">
-  <title>Ignisyn Systems (prototype draft)</title>
+  <title>Ignisyn Systems | Remote K20 tuning and log analysis</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600;125,700;125,800&family=Manrope:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
   <script>document.documentElement.className = 'js';</script>
   <script>
     // Scale the three full-screen panels with the window (designed at 1440 x 900), so they fit a short
@@ -185,7 +200,7 @@
       <nav id="menu" class="menu" aria-label="Main">
         <a href="tuning.html">Remote tuning</a>
         <a href="logs.html">Log analysis</a>
-        <a href="news.html">News</a>
+        <a class="lang" href="ja/index.html" lang="ja" hreflang="ja">日本語</a>
         <a class="btn" href="contact.html">Get a quote</a>
       </nav>
     </div>
@@ -199,7 +214,7 @@
       </div>
       <div class="wrap">
         <h1 class="brand-title"><span class="l1">Ignisyn</span><span class="l2">Systems</span></h1>
-        <p class="lede">Bespoke remote tunes for K20s, built around how you want your car to drive. Plus log analysis, engine control, driver adaptation and adaptive avionics.</p>
+        <p class="lede">Bespoke remote tunes for Honda K20s, built around how you want your car to drive. Plus datalog reviews that tell you what your engine is really doing.</p>
         <div class="actions">
           <a class="btn" href="contact.html?service=tune">Get a tune quote</a>
           <a class="btn ghost" href="contact.html?service=logs">Send us logs</a>
@@ -274,19 +289,19 @@
   </main>
 
   <footer class="foot">
-    <div class="wrap"><span>&copy; 2026 Ignisyn Systems</span><span>Prototype</span></div>
+    <div class="wrap"><span>&copy; 2026 Ignisyn Systems</span><span><a href="tuning.html">Remote tuning</a> &middot; <a href="logs.html">Log analysis</a> &middot; <a href="cam.html">Cam timing</a> &middot; <a href="contact.html">Get a quote</a></span></div>
   </footer>
   <div id="readout" class="mono" aria-hidden="true"></div>
-  <div class="modes mono" role="group" aria-label="Cursor effect (prototype)">
+  <div class="modes mono" role="group" aria-label="Cursor effect">
     Cursor:
     <button data-mode="cell">Cell readout</button>
     <button data-mode="trail">Logging trail</button>
     <button data-mode="ripple">Ripple</button>
-    <a href="cam.html" style="margin-left:6px;color:var(--gold)">Cam prototype &rarr;</a>
+    <a href="cam.html" style="margin-left:6px;color:var(--gold)">Cam timing &rarr;</a>
   </div>
 
-  <script src="site.js?v=9"></script>
-  <script type="module" src="proto.js?v=9"></script>
-  <script src="logs.js?v=9"></script>
+  <script src="site.js?v=10"></script>
+  <script type="module" src="proto.js?v=10"></script>
+  <script src="logs.js?v=10"></script>
 </body>
 </html>

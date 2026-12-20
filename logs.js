@@ -73,9 +73,9 @@ if (sec && svg) {
   const rowAt = (t) => rows[clamp(Math.round((t / T) * (N - 1)), 0, N - 1)];
   const findings = [
     { id: 'vtec', t: tVtec, chart: 0, text: 'VTEC 5,800' },
-    { id: 'knock', t: tKnock + 0.15, chart: 2, text: 'Knock: 2.5° pulled' },
-    { id: 'lean', t: tLean, chart: 1, text: 'Lean: 13.6 vs 12.8' },
-    { id: 'iat', t: 5.6, chart: 3, text: '+7°C over the pull' }
+    { id: 'knock', t: tKnock + 0.15, chart: 2, text: (document.documentElement.lang === 'ja') ? 'ノック: 2.5° 遅角' : 'Knock: 2.5° pulled' },
+    { id: 'lean', t: tLean, chart: 1, text: (document.documentElement.lang === 'ja') ? 'リーン: 13.6 / 目標 12.8' : 'Lean: 13.6 vs 12.8' },
+    { id: 'iat', t: 5.6, chart: 3, text: (document.documentElement.lang === 'ja') ? '加速中 +7°C' : '+7°C over the pull' }
   ];
   findings.forEach((f) => {
     const c = charts[f.chart], r = rowAt(f.t), x = xOf(f.t), y = c.yOf(r[c.key]);
@@ -125,7 +125,7 @@ if (sec && svg) {
     const inView = r.top < innerHeight * 0.4 && r.bottom > innerHeight * 0.6;
     if (playing && inView) { pt = Math.min(1, pt + dt / DUR); if (pt >= 1) { playing = false; finished = true; } }
     prog += (pt - prog) * (reduce ? 1 : 1 - Math.pow(0.002, dt));
-    if (playBtn) { const t = playing ? 'Pause' : finished || pt >= 1 ? 'Replay' : 'Play'; if (playBtn.textContent !== t) playBtn.textContent = t; }
+    if (playBtn) { const t = ((document.documentElement.lang === 'ja') ? (playing ? '一時停止' : finished || pt >= 1 ? 'もう一度' : '再生') : (playing ? 'Pause' : finished || pt >= 1 ? 'Replay' : 'Play')); if (playBtn.textContent !== t) playBtn.textContent = t; }
     const drawn = finished ? 1 : prog;                       // once it has played through, the traces stay drawn
     const xHead = lerp(X0, X1, drawn);
     clipRect.setAttribute('width', xHead.toFixed(1));

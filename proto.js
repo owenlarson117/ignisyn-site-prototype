@@ -186,7 +186,7 @@ if (renderer) {
   stageEls.forEach((el, i) => {
     el.tabIndex = 0;
     el.setAttribute('role', 'button');
-    el.setAttribute('aria-label', 'Show step: ' + el.querySelector('h3').textContent);
+    el.setAttribute('aria-label', ((document.documentElement.lang === 'ja') ? 'ステップを表示: ' : 'Show step: ') + el.querySelector('h3').textContent);
     el.addEventListener('click', (ev) => { if (ev.target.closest('a')) return; goToStage(i); });
     el.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); goToStage(i); } });
   });
@@ -213,7 +213,7 @@ if (renderer) {
       if (sPlay >= end) { sPlay = end; playing = false; }
       st.s = sPlay;
     }
-    if (playBtn) { const t = playing ? 'Pause' : sPlay >= END - 0.01 ? 'Replay' : 'Play'; if (playBtn.textContent !== t) playBtn.textContent = t; }
+    if (playBtn) { const t = ((document.documentElement.lang === 'ja') ? (playing ? '一時停止' : sPlay >= END - 0.01 ? 'もう一度' : '再生') : (playing ? 'Pause' : sPlay >= END - 0.01 ? 'Replay' : 'Play')); if (playBtn.textContent !== t) playBtn.textContent = t; }
     const follow = reduce ? 1 : 1 - Math.pow(0.001, dt);
     if (snap) { entrySmooth = st.entry; sSmooth = st.s; snap = false; }   // after a click, no tween through other steps
     entrySmooth += (st.entry - entrySmooth) * follow;
@@ -358,16 +358,20 @@ if (renderer) {
     if (legendHeat) legendHeat.hidden = showErr;
     if (legendErr) legendErr.hidden = !showErr;
     if (legendKnock) legendKnock.hidden = !(knockVis > 0.3);
-    if (legendName) { const nm = toCam > 0.5 ? 'Cam' : toTiming > 0.5 ? 'Timing' : 'VE'; if (legendName.textContent !== nm) legendName.textContent = nm; }
+    if (legendName) { const nm = toCam > 0.5 ? (((document.documentElement.lang === 'ja') ? 'カム' : 'Cam')) : toTiming > 0.5 ? (((document.documentElement.lang === 'ja') ? '点火時期' : 'Timing')) : 'VE'; if (legendName.textContent !== nm) legendName.textContent = nm; }
     if (legendHeat && knockVis > 0.3) legendHeat.hidden = true;
     if (badge) {
       const avg = errN ? (errSum / errN * 100).toFixed(1) : '0.0';
-      let label = 'Fuel map';
+      let label = (document.documentElement.lang === 'ja') ? '燃料マップ' : 'Fuel map';
       if (st.entry > 0.6) {
         label = ['Your current map', 'Our base map', 'Log 1 · avg error ' + avg + '%', pr1 < 1 ? 'Revision 1 · updating table ' + Math.round(pr1 * 100) + '%' : 'Revision 1 · avg error ' + avg + '%',
           'Log 2 · avg error ' + avg + '%', pr2 < 1 ? 'Revision 2 · updating table ' + Math.round(pr2 * 100) + '%' : 'Revision 2 · avg error ' + avg + '%', 'Final · on target',
           pulled > 0.5 ? 'Timing · pulled ' + PULL_DEG + '° there' : knockVis > 0.3 ? 'Knock · ' + rpmAt(kU).toLocaleString() + ' rpm, ' + loadAt(kV) + '% load' : 'Ignition timing map',
           'Intake cam map'][idx];
+        if (document.documentElement.lang === 'ja') label = ['今のマップ', 'ベースマップ', 'ログ 1 · 平均誤差 ' + avg + '%', pr1 < 1 ? '修正 1 · テーブル更新中 ' + Math.round(pr1 * 100) + '%' : '修正 1 · 平均誤差 ' + avg + '%',
+          'ログ 2 · 平均誤差 ' + avg + '%', pr2 < 1 ? '修正 2 · テーブル更新中 ' + Math.round(pr2 * 100) + '%' : '修正 2 · 平均誤差 ' + avg + '%', '完成 · 目標どおり',
+          pulled > 0.5 ? '点火時期 · ' + PULL_DEG + '° 遅角' : knockVis > 0.3 ? 'ノック · ' + rpmAt(kU).toLocaleString() + ' rpm、負荷 ' + loadAt(kV) + '%' : '点火時期マップ',
+          '吸気カムマップ'][idx];
       }
       if (badge.textContent !== label) badge.textContent = label;
     }

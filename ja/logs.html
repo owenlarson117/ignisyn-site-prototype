@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="alternate" hreflang="en" href="https://owenlarson117.github.io/ignisyn-site-prototype/logs.html">
+  <link rel="alternate" hreflang="ja" href="https://owenlarson117.github.io/ignisyn-site-prototype/ja/logs.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <meta name="theme-color" content="#0a0a0d">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="Ignisyn Systems">
+  <meta property="og:title" content="ログ解析 | Ignisyn Systems">
+  <meta property="og:description" content="Honda K20向け、Hondata KProを使ったオーダーメイドのリモートチューニングとデータログ解析。">
+  <meta property="og:url" content="https://owenlarson117.github.io/ignisyn-site-prototype/ja/logs.html">
+  <meta property="og:image" content="https://owenlarson117.github.io/ignisyn-site-prototype/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>ログ解析 | Ignisyn Systems</title>
+  <meta name="description" content="Honda K20向け、Hondata KProを使ったオーダーメイドのリモートチューニングとデータログ解析。">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600;125,700;125,800&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=10">
+  <script>document.documentElement.className = 'js';</script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="mark" href="index.html">
+        <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+          <defs><linearGradient id="g" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff4d1a"/><stop offset="1" stop-color="#ffc36b"/></linearGradient></defs>
+          <path d="M16 3c3 5 8 8 8 15a8 8 0 0 1-16 0c0-4 2-6 4-8 0 3 1 5 3 6-1-5 0-9 1-13z" fill="url(#g)"/>
+        </svg>
+        <span>Ignisyn Systems</span>
+      </a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="menu">メニュー</button>
+      <nav id="menu" class="menu" aria-label="メイン">
+        <a href="tuning.html">リモートチューニング</a>
+        <a href="logs.html" aria-current="page">ログ解析</a>
+        <a class="lang" href="../logs.html" lang="en" hreflang="en">English</a>
+        <a class="btn" href="contact.html">見積もり依頼</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+
+    <section class="hero small">
+      <canvas aria-hidden="true"></canvas>
+      <div class="wrap">
+        <h1>ログ解析</h1>
+        <p class="lede">調子がおかしい、今のチューンについてセカンドオピニオンがほしい。そんなときはデータログをアップロードしてください。内容を確認し、わかったことをレポートにまとめます。</p>
+        <div class="actions"><a class="btn" href="contact.html?service=logs">ログをアップロード</a></div>
+        <!-- PLACEHOLDERS: fill in real numbers -->
+        <dl class="glance">
+          <div><dt>料金</dt><dd>$59（3回で$149）</dd></div>
+          <div><dt>所要日数</dt><dd>2営業日</dd></div>
+          <div><dt>お届けするもの</dt><dd>レポート</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap two-col">
+        <div>
+          <p class="kicker">内容</p>
+          <h2>推測ではなく、レポートを</h2>
+          <!-- DRAFT: adjust to what you actually check -->
+          <p class="muted">ログを確認し、気づいた点を重要度ごとに分け、変えるべき点と一緒にお返しします。料金はすべて米ドルです。</p>
+          <ul class="list">
+            <li>ノックと点火時期</li>
+            <li>空燃比と燃料補正</li>
+            <li>過給圧と負荷</li>
+            <li>各部の温度</li>
+            <li>そのほか気になる点</li>
+          </ul>
+        </div>
+        <div>
+          <p class="kicker">アップロードの前に</p>
+          <h2>ログの送り方</h2>
+          <ol class="list">
+            <li>近所を流すだけでなく、症状が出たときのログを取ってください。</li>
+            <li>ファイル名で区別できるようにしてください。例: <code>pull-3rd-gear.csv</code></li>
+            <li>CSVでも、ロガー独自の形式でもかまいません。ファイルが多いときはzipにまとめてください。</li>
+            <li>大きいファイルもzipにしてから送ってください。</li>
+            <li>すでにチューニング中の方は、依頼番号を添えてください。</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <p class="kicker">ロガー</p>
+        <h2>ロガー別の記録項目</h2>
+        <div class="faq">
+          <!-- PLACEHOLDERS: one entry per logger/platform with its channel list -->
+          <details><summary>Hondata KPro4 (KManager)</summary><p>ワイドバンドを接続した状態でKManagerでデータログを記録し、.kdlファイルをそのまま送ってください。最低限、回転数、MAP、スロットル開度、ワイドバンドAFR、点火時期、ノックリタード、カム角、吸気温、水温を記録してください。</p></details>
+          <details><summary>その他のロガー（FlashPro、KTunerなど）</summary><p>同じ項目をできる範囲でCSVに書き出し、どのロガーのデータか教えてください。</p></details>
+          <details><summary>何を記録すればいいかわからない場合</summary><p>今あるログとロガーの種類を送ってください。追加すべき項目をお伝えします。</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="wrap">
+        <h2>ログを送る</h2>
+        <div class="actions"><a class="btn" href="contact.html?service=logs">ログをアップロード</a><a class="btn ghost" href="mailto:hello@ignisyn-systems.com">hello@ignisyn-systems.com</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>&copy; <span id="year">2026</span> Ignisyn Systems</span>
+      <span><a href="tuning.html">リモートチューニング</a> &middot; <a href="logs.html">ログ解析</a> &middot; <a href="mailto:hello@ignisyn-systems.com">hello@ignisyn-systems.com</a></span>
+    </div>
+  </footer>
+  <div class="draft-tag" role="note">Prototype draft &middot; not the live site</div>
+  <script src="../flow.js?v=10"></script>
+  <script src="../site.js?v=10"></script>
+</body>
+</html>

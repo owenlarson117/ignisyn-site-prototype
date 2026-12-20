@@ -65,7 +65,7 @@ function drawValves(adv, lim) {
   el('range').setAttribute('x', px(ICL0 - l - DUR / 2).toFixed(1));
   el('range').setAttribute('width', (px(ICL0 - DUR / 2) - px(ICL0 - l - DUR / 2)).toFixed(1));
   el('r-adv').textContent = a.toFixed(1) + '°';
-  el('r-lim').textContent = 'of ' + l + '°';
+  el('r-lim').textContent = ((document.documentElement.lang === 'ja') ? '/ ' : 'of ') + l + '°';
   el('r-icl').textContent = Math.round(icl) + '° ATDC';
   el('exh').setAttribute('d', curvePath(ecl()));
   el('r-ovl').textContent = Math.max(0, Math.round((ecl() + DUR / 2) - (icl - DUR / 2))) + '°';
@@ -170,7 +170,7 @@ if (renderer) {
     const rpm = rpmAt(ou).toLocaleString(), load = loadAt(ov) + '%';
     if (rRpm.textContent !== rpm) rRpm.textContent = rpm;
     if (rLoad.textContent !== load) rLoad.textContent = load;
-    const srcTxt = hoverMix > 0.5 ? 'Your cursor' : 'Following a drive';
+    const srcTxt = (document.documentElement.lang === 'ja') ? (hoverMix > 0.5 ? 'カーソル位置' : '走行データを再生中') : (hoverMix > 0.5 ? 'Your cursor' : 'Following a drive');
     if (src.textContent !== srcTxt) src.textContent = srcTxt;
     const reg = regionAt(ou, ov);
     regions.forEach((r) => r.classList.toggle('on', r.dataset.region === reg));

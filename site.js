@@ -34,7 +34,7 @@ if (/[?&]draft(=|&|$)/.test(location.search)) document.documentElement.classList
     var details = form.querySelector('label[for="details"]');
     details.textContent = details.getAttribute('data-label-' + cur) || 'Details';
     var hint = form.querySelector('[data-hint-tune]');
-    if (hint) hint.textContent = hint.getAttribute('data-hint-' + cur) || 'optional';
+    if (hint) hint.textContent = hint.getAttribute('data-hint-' + cur) || ((document.documentElement.lang === 'ja') ? '任意' : 'optional');
   }
   form.querySelectorAll('input[name="service"]').forEach(function (r) { r.addEventListener('change', applyService); });
   applyService();
@@ -56,9 +56,29 @@ if (/[?&]draft(=|&|$)/.test(location.search)) document.documentElement.classList
   ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function () { drop.classList.remove('over'); }); });
 
   // Prototype only: in WordPress the forms plugin handles sending and storing uploads.
+  // Until a form service is connected, "Send request" opens an email with the answers filled in.
+  var TO = 'hello@ignisyn-systems.com';
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    form.querySelector('.form-status').textContent = 'Preview only: this form gets connected once the site is on WordPress.';
+    var status = form.querySelector('.form-status');
+    var email = form.querySelector('#email');
+    if (email && !email.value.trim()) { status.textContent = (document.documentElement.lang === 'ja') ? '返信のため、メールアドレスを入力してください。' : 'Please add your email so we can reply.'; email.focus(); return; }
+    var lines = [], seen = {};
+    Array.prototype.forEach.call(form.elements, function (el) {
+      if (!el.name || el.type === 'file' || el.type === 'submit' || el.closest('[hidden]')) return;
+      if ((el.type === 'checkbox' || el.type === 'radio') && !el.checked) return;
+      if (!el.value) return;
+      var label = el.name.charAt(0).toUpperCase() + el.name.slice(1);
+      if (seen[label]) { seen[label].push(el.value); return; }
+      seen[label] = [el.value]; lines.push(label);
+    });
+    var body = lines.map(function (k) { return k + ': ' + seen[k].join(', '); }).join('\n');
+    var files = input.files.length ? ((document.documentElement.lang === 'ja') ? '\n\nこのメールに次のファイルを添付してください: ' : '\n\nPlease attach these files to this email: ') + Array.prototype.map.call(input.files, function (f) { return f.name; }).join(', ') : '';
+    var svc = (form.querySelector('input[name="service"]:checked') || {}).value || 'request';
+    var subject = { tune: 'Tune request', logs: 'Log analysis request', other: 'Question' }[svc] || 'Request';
+    if (document.documentElement.lang === 'ja') subject += ' (日本語)';
+    location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body + files);
+    status.textContent = (document.documentElement.lang === 'ja') ? 'メールアプリが開き、入力内容が記入されます。ログファイルを添付して送信してください。' : 'Your email app should open with your answers filled in. Attach any log files there and press send.';
   });
 })();
 

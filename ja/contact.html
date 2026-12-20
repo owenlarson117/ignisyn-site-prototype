@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="alternate" hreflang="en" href="https://owenlarson117.github.io/ignisyn-site-prototype/contact.html">
+  <link rel="alternate" hreflang="ja" href="https://owenlarson117.github.io/ignisyn-site-prototype/ja/contact.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <meta name="theme-color" content="#0a0a0d">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="Ignisyn Systems">
+  <meta property="og:title" content="見積もり依頼 | Ignisyn Systems">
+  <meta property="og:description" content="Honda K20向け、Hondata KProを使ったオーダーメイドのリモートチューニングとデータログ解析。">
+  <meta property="og:url" content="https://owenlarson117.github.io/ignisyn-site-prototype/ja/contact.html">
+  <meta property="og:image" content="https://owenlarson117.github.io/ignisyn-site-prototype/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>見積もり依頼 | Ignisyn Systems</title>
+  <meta name="description" content="Honda K20向け、Hondata KProを使ったオーダーメイドのリモートチューニングとデータログ解析。">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600;125,700;125,800&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=10">
+  <script>document.documentElement.className = 'js';</script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="mark" href="index.html">
+        <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+          <defs><linearGradient id="g" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff4d1a"/><stop offset="1" stop-color="#ffc36b"/></linearGradient></defs>
+          <path d="M16 3c3 5 8 8 8 15a8 8 0 0 1-16 0c0-4 2-6 4-8 0 3 1 5 3 6-1-5 0-9 1-13z" fill="url(#g)"/>
+        </svg>
+        <span>Ignisyn Systems</span>
+      </a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="menu">メニュー</button>
+      <nav id="menu" class="menu" aria-label="メイン">
+        <a href="tuning.html">リモートチューニング</a>
+        <a href="logs.html">ログ解析</a>
+        <a class="lang" href="../contact.html" lang="en" hreflang="en">English</a>
+        <a class="btn" href="contact.html" aria-current="page">見積もり依頼</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+
+    <section class="hero small">
+      <canvas aria-hidden="true"></canvas>
+      <div class="wrap">
+        <h1>見積もり依頼</h1>
+        <p class="lede">ご希望をお知らせください。メールでご連絡します。<a href="mailto:hello@ignisyn-systems.com">hello@ignisyn-systems.com</a> へ直接メールいただくこともできます。英語での対応が中心です。</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <form class="form" id="quote-form" novalidate>
+          <fieldset class="field full">
+            <legend>ご希望のサービス</legend>
+            <div class="choices">
+              <label><input type="radio" name="service" value="tune" checked> リモートチューン</label>
+              <label><input type="radio" name="service" value="logs"> ログ解析</label>
+              <label><input type="radio" name="service" value="other"> その他</label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="name">お名前</label>
+            <input type="text" id="name" name="name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="email">メールアドレス</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </div>
+
+          <div class="field">
+            <label for="vehicle">車両 <span class="hint">年式、メーカー、車種</span></label>
+            <input type="text" id="vehicle" name="vehicle">
+          </div>
+          <div class="field">
+            <label for="engine">エンジン <span class="hint">わかれば。例: K20A</span></label>
+            <input type="text" id="engine" name="engine">
+          </div>
+
+          <div class="field" data-for="tune logs">
+            <label for="tool">チューニング機器 / ロガー</label>
+            <select id="tool" name="tool">
+              <option value="">選択してください</option>
+              <option>Hondata KPro4 (KManager)</option>
+              <option>その他（FlashPro、KTuner、単体ロガーなど）</option>
+              <option>まだ持っていない</option>
+              <option>わからない</option>
+            </select>
+          </div>
+          <div class="field" data-for="tune">
+            <label for="fuel">燃料</label>
+            <select id="fuel" name="fuel">
+              <option value="">選択してください</option>
+              <option>91オクタン（米国表記）</option>
+              <option>93オクタン（米国表記）</option>
+              <option>ハイオク（日本、RON 100）</option>
+              <option>E85</option>
+              <option>フレックス燃料</option>
+              <option>その他</option>
+            </select>
+          </div>
+
+          <fieldset class="field full" data-for="tune">
+            <legend>カスタム内容 <span class="hint">当てはまるものすべて</span></legend>
+            <div class="choices">
+              <label><input type="checkbox" name="mods" value="intake"> エアインテーク</label>
+              <label><input type="checkbox" name="mods" value="header"> エキマニ</label>
+              <label><input type="checkbox" name="mods" value="exhaust"> マフラー</label>
+              <label><input type="checkbox" name="mods" value="cam-gear"> カムギア</label>
+              <label><input type="checkbox" name="mods" value="cams"> カムシャフト</label>
+              <label><input type="checkbox" name="mods" value="intake-manifold"> インマニ</label>
+              <label><input type="checkbox" name="mods" value="forced-induction"> ターボ / スーパーチャージャー</label>
+              <label><input type="checkbox" name="mods" value="injectors"> インジェクター</label>
+              <label><input type="checkbox" name="mods" value="fuel-pump"> 燃料ポンプ</label>
+              <label><input type="checkbox" name="mods" value="internals"> エンジン内部</label>
+              <label><input type="checkbox" name="mods" value="stock"> ノーマル</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field full" data-for="tune">
+            <legend>重視すること <span class="hint">いくつでも</span></legend>
+            <div class="choices">
+              <label><input type="checkbox" name="priority" value="response"> アクセルレスポンス</label>
+              <label><input type="checkbox" name="priority" value="midrange"> 中速域</label>
+              <label><input type="checkbox" name="priority" value="top-end"> 高回転</label>
+              <label><input type="checkbox" name="priority" value="smooth"> なめらかな普段使い</label>
+              <label><input type="checkbox" name="priority" value="economy"> 燃費</label>
+              <label><input type="checkbox" name="priority" value="track"> サーキットでの信頼性</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field full" data-for="tune">
+            <legend>クルマの使い方</legend>
+            <div class="choices">
+              <label><input type="radio" name="use" value="daily"> 毎日の足</label>
+              <label><input type="radio" name="use" value="street"> 週末 / ストリート</label>
+              <label><input type="radio" name="use" value="track"> サーキット</label>
+              <label><input type="radio" name="use" value="mixed"> いろいろ</label>
+            </div>
+          </fieldset>
+
+          <div class="field" data-for="logs">
+            <label for="request">依頼番号 <span class="hint">チューニング中の方</span></label>
+            <input type="text" id="request" name="request">
+          </div>
+          <div class="field" data-for="logs">
+            <label for="revision">修正番号 <span class="hint">今お使いのチューンファイル</span></label>
+            <input type="text" id="revision" name="revision">
+          </div>
+
+          <div class="field full">
+            <label for="details" data-label-tune="どんな走りにしたいですか？そのほか伝えておきたいことは？" data-label-logs="どんな症状が、いつ起きますか？" data-label-other="どのようなご用件ですか？">詳細</label>
+            <textarea id="details" name="details"></textarea>
+          </div>
+
+          <div class="field full" data-for="tune logs">
+            <label for="logs">ログファイル <span class="hint" data-hint-tune="今のチューンかベースマップと、手元にあるログ" data-hint-logs="CSV、ロガーの形式、またはzip">任意</span></label>
+            <div class="drop">
+              <input type="file" id="logs" name="logs" multiple>
+              <p style="margin:0"><strong>ファイルを選択</strong>またはここにドロップ</p>
+              <p class="hint" style="margin:6px 0 0">ファイル名で区別できるように。例: pull-3rd-gear.csv</p>
+              <ul class="files" aria-live="polite"></ul>
+            </div>
+          </div>
+
+          <div class="submit">
+            <button class="btn" type="submit">送信する</button>
+            <p class="form-status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>&copy; <span id="year">2026</span> Ignisyn Systems</span>
+      <span><a href="tuning.html">リモートチューニング</a> &middot; <a href="logs.html">ログ解析</a> &middot; <a href="mailto:hello@ignisyn-systems.com">hello@ignisyn-systems.com</a></span>
+    </div>
+  </footer>
+  <div class="draft-tag" role="note">Prototype draft &middot; not the live site</div>
+  <script src="../flow.js?v=10"></script>
+  <script src="../site.js?v=10"></script>
+</body>
+</html>
