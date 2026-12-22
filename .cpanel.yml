@@ -1,8 +1,8 @@
 ---
 # cPanel "Git Version Control" deploy: copies the site files into the
-# live folder. Change DEPLOYPATH if you use a different folder name.
+# site root (public_html). Change DEPLOYPATH to deploy somewhere else.
 deployment:
   tasks:
-    - export DEPLOYPATH=$HOME/public_html/preview/
+    - export DEPLOYPATH=$HOME/public_html/
     - /bin/mkdir -p $DEPLOYPATH
     - /bin/cp -R *.html *.js *.css *.png *.svg ja $DEPLOYPATH
