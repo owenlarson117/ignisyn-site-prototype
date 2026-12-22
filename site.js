@@ -57,7 +57,8 @@ if (/[?&]draft(=|&|$)/.test(location.search)) document.documentElement.classList
 
   // Prototype only: in WordPress the forms plugin handles sending and storing uploads.
   // Until a form service is connected, "Send request" opens an email with the answers filled in.
-  var TO = 'hello@ignisyn-systems.com';
+  // Tune and log requests go to sales; general questions go to contact.
+  var SALES = 'sales@ignisyn-systems.com', CONTACT = 'contact@ignisyn-systems.com';
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var status = form.querySelector('.form-status');
@@ -77,6 +78,7 @@ if (/[?&]draft(=|&|$)/.test(location.search)) document.documentElement.classList
     var svc = (form.querySelector('input[name="service"]:checked') || {}).value || 'request';
     var subject = { tune: 'Tune request', logs: 'Log analysis request', other: 'Question' }[svc] || 'Request';
     if (document.documentElement.lang === 'ja') subject += ' (日本語)';
+    var TO = (svc === 'tune' || svc === 'logs') ? SALES : CONTACT;
     location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body + files);
     status.textContent = (document.documentElement.lang === 'ja') ? 'メールアプリが開き、入力内容が記入されます。ログファイルを添付して送信してください。' : 'Your email app should open with your answers filled in. Attach any log files there and press send.';
   });
