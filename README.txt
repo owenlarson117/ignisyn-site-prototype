@@ -20,8 +20,7 @@ for the fonts and the 3D library.
 
 3. Your browser opens the home page (index.html). The remote tuning and
    log analysis screens play on their own; click a step or a finding to jump
-   to it. Links in the bottom-left corner switch the cursor effect and
-   open the cam timing page.
+   to it.
 
 Other pages: classic.html (plain home page), cam.html, tuning.html, logs.html,
 contact.html, news.html.

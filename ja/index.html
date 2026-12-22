@@ -111,9 +111,6 @@
       background: rgba(10,10,13,.85); border: 1px solid var(--line-2); border-radius: 8px; padding: 6px 10px; color: var(--text);
       transition: opacity .2s;
     }
-    .modes { position: fixed; left: 12px; bottom: 12px; z-index: 30; display: flex; gap: 6px; align-items: center; font-size: 12px; background: rgba(10,10,13,.85); border: 1px solid var(--line-2); border-radius: 999px; padding: 4px 6px 4px 12px; color: var(--muted); }
-    .modes button { font: inherit; font-size: 12px; color: var(--muted); background: none; border: 1px solid transparent; border-radius: 999px; padding: 3px 10px; cursor: pointer; }
-    .modes button[aria-pressed="true"] { color: var(--bg); background: var(--gold); }
 
     /* Log analysis */
     .p-logs { height: 100vh; position: relative; background: var(--bg); border-top: 1px solid var(--line); }
@@ -293,13 +290,6 @@
     <div class="wrap"><span>&copy; 2026 Ignisyn Systems</span><span><a href="tuning.html">リモートチューニング</a> &middot; <a href="logs.html">ログ解析</a> &middot; <a href="cam.html">カムタイミング</a> &middot; <a href="contact.html">見積もり依頼</a></span></div>
   </footer>
   <div id="readout" class="mono" aria-hidden="true"></div>
-  <div class="modes mono" role="group" aria-label="カーソル効果">
-    カーソル:
-    <button data-mode="cell">セル表示</button>
-    <button data-mode="trail">ログの軌跡</button>
-    <button data-mode="ripple">波紋</button>
-    <a href="cam.html" style="margin-left:6px;color:var(--gold)">カムタイミング &rarr;</a>
-  </div>
 
   <script src="../site.js?v=10"></script>
   <script type="module" src="../proto.js?v=10"></script>
