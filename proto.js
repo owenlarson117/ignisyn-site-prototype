@@ -142,7 +142,9 @@ if (renderer) {
   // Clicking a step (or prev/next) plays that step and holds at its end; Play carries on from there.
   const DUR = [4.5, 5, 7, 5.5, 7, 5.5, 5, 7, 6];   // seconds per step
   const END = STAGES - 0.001, HOLD = 0.84;         // a held step stops before the next one starts to blend in
-  let sPlay = 0, playing = !reduce, holdStage = -1;
+  // With reduced motion (e.g. Windows "Animation effects" off) the story still plays, as a slideshow:
+  // each step cuts straight to its settled state and holds, with no morphs or sweeps in between.
+  let sPlay = reduce ? 0.6 : 0, playing = true, holdStage = -1, slideT = 0;
   const playBtn = document.getElementById('st-play'), prevBtn = document.getElementById('st-prev'), nextBtn = document.getElementById('st-next');
   function scrollState() {
     const r = tuning.getBoundingClientRect();
@@ -180,7 +182,7 @@ if (renderer) {
     for (let k = 0; k < count; k++) fromY[k] = pos[k * 3 + 1];
     fromC.set(col);
     jump = reduce ? 1 : 0; snap = true;
-    holdStage = i;
+    holdStage = i; slideT = 0;
     if (reduce) { sPlay = stageTarget[i]; playing = false; } else { sPlay = i + 0.02; playing = true; }
   }
   stageEls.forEach((el, i) => {
@@ -197,7 +199,7 @@ if (renderer) {
   if (playBtn) playBtn.addEventListener('click', () => {
     if (playing) { playing = false; return; }
     if (sPlay >= END - 0.01) goToStage(0);          // finished: start over
-    holdStage = -1; playing = !reduce;
+    holdStage = -1; playing = true;
   });
 
   // height of the map at (u, v): nearest vertex this frame (log dots sit on the surface)
@@ -207,7 +209,15 @@ if (renderer) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     if (!reduce) time += dt;
     const st = scrollState();
-    if (playing && st.entry > 0.6 && st.exit > 0.6) {   // only runs while the section is on screen
+    if (playing && reduce && st.entry > 0.6 && st.exit > 0.6) {   // slideshow: hold each step, then cut to the next
+      slideT += dt;
+      if (slideT >= DUR[curStage()]) {
+        slideT = 0;
+        const next = curStage() + 1;
+        if (next >= STAGES) { sPlay = END; playing = false; } else { sPlay = stageTarget[next]; snap = true; }
+      }
+      st.s = sPlay;
+    } else if (playing && st.entry > 0.6 && st.exit > 0.6) {   // only runs while the section is on screen
       sPlay += dt / DUR[curStage()];
       const end = holdStage >= 0 ? Math.max(holdStage + HOLD, stageTarget[holdStage]) : END;
       if (sPlay >= end) { sPlay = end; playing = false; }
