@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600;125,700;125,800&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=12">
   <script>document.documentElement.className = 'js';</script>
 </head>
 <body>
@@ -59,6 +59,24 @@
           <div><dt>Reply per revision</dt><dd>A few days</dd></div>
           <div><dt>Revisions included</dt><dd>3 rounds</dd></div>
         </dl>
+      </div>
+    </section>
+
+    <!-- WHY IGNISYN. Patent application filed 2026-12-25. Draft: Owen reviews before any push. -->
+    <section class="section why" id="why">
+      <div class="wrap">
+        <p class="kicker">Why Ignisyn</p>
+        <h2>Tuned from data, and then professionally reviewed</h2>
+        <p class="muted why-lede">Most remote tunes come down to a tuner scrolling through your logs and nudging cells by hand. That works, but it&rsquo;s slow and it&rsquo;s easy to miss things. We built our own tools to do most of that work, so every cell your logs touch gets measured and every change gets proven before it reaches your car.</p>
+        <div class="policy">
+          <div><h3>Logs read in minutes</h3><p>One pass turns a whole session of logs into a full report. It covers fuel error and knock in every cell, where VTEC actually engages, sensor checks, and what we need you to log next.</p></div>
+          <div><h3>The whole map, not a few cells</h3><p>We work out the fuel your engine actually needs across the whole map, then write it into normal KPro tables you can open and read yourself. Each change blends into the cells around it, so you don&rsquo;t get steps in the map.</p></div>
+          <div><h3>Proven on a second drive</h3><p>A cell only changes when your logs back it up on more than one day, and every change gets checked on a second drive before it&rsquo;s final. Each round is capped too, so the tune never jumps.</p></div>
+          <div><h3>Professionally reviewed</h3><p>One of our tuners reviews every file. Each approval is tied to that exact file and your tune, so what you flash is exactly what was checked.</p></div>
+        </div>
+        <p class="muted why-proof">It also finds problems that aren&rsquo;t tune error. On our own RSX it caught a wideband ground fault that was reading up to 6.6% rich at high-cam full throttle, and in one recorded drive it flagged the fuel pump&rsquo;s first dropout two minutes before the pump failed.</p>
+        <p class="why-gsn">Under the hood is the <span translate="no">Glass Spline Network</span> (GSN), a model we built ourselves. It isn&rsquo;t a neural network. <a href="research.html">See what it does and how we&rsquo;ve tested it &rarr;</a></p>
+        <p class="why-note">Patent pending.</p>
       </div>
     </section>
 
@@ -156,7 +174,7 @@
   <footer class="foot">
     <div class="wrap">
       <span>&copy; <span id="year">2026</span> Ignisyn Systems</span>
-      <span><a href="tuning.html">Remote tuning</a> &middot; <a href="logs.html">Log analysis</a> &middot; <a href="mailto:contact@ignisyn-systems.com">contact@ignisyn-systems.com</a></span>
+      <span><a href="tuning.html">Remote tuning</a> &middot; <a href="logs.html">Log analysis</a> &middot; <a href="research.html">Research</a> &middot; <a href="mailto:contact@ignisyn-systems.com">contact@ignisyn-systems.com</a></span>
     </div>
   </footer>
   <div class="draft-tag" role="note">Prototype draft &middot; not the live site</div>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="alternate" hreflang="en" href="https://ignisyn.com/research.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#0a0a0d">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ignisyn Systems">
+  <meta property="og:title" content="Research | Ignisyn Systems">
+  <meta property="og:description" content="What our model can do, measured against the best standard methods: turbo compressor maps, steam tables and proton-structure data.">
+  <meta property="og:url" content="https://ignisyn.com/research.html">
+  <meta property="og:image" content="https://ignisyn.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Research | Ignisyn Systems</title>
+  <meta name="description" content="What our model can do, measured against the best standard methods: turbo compressor maps, steam tables and proton-structure data.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600;125,700;125,800&family=Manrope:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=14">
+  <script>document.documentElement.className = 'js';</script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="mark" href="index.html">
+        <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+          <defs><linearGradient id="g" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff4d1a"/><stop offset="1" stop-color="#ffc36b"/></linearGradient></defs>
+          <path d="M16 3c3 5 8 8 8 15a8 8 0 0 1-16 0c0-4 2-6 4-8 0 3 1 5 3 6-1-5 0-9 1-13z" fill="url(#g)"/>
+        </svg>
+        <span translate="no">Ignisyn Systems</span>
+      </a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav id="menu" class="menu" aria-label="Main">
+        <a href="tuning.html">Remote tuning</a>
+        <a href="logs.html">Log analysis</a>
+        <a class="btn" href="contact.html">Get a quote</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+
+    <section class="hero small">
+      <canvas aria-hidden="true"></canvas>
+      <div class="wrap">
+        <h1>Research</h1>
+        <p class="lede">Every Ignisyn tune runs on the GSN, so before we ask anyone to trust it with their engine, we wanted to know how good it actually is. We put it up against the best standard methods we could build, on turbo maps, steam tables and proton physics, and we&rsquo;re posting the losses along with the wins.</p>
+        <p class="r-updated">Last updated Dec 26, 2026. These are early results, and none of them have been peer reviewed.</p>
+      </div>
+    </section>
+
+    <section class="section" id="model">
+      <div class="wrap two-col">
+        <div>
+          <h2><span translate="no">Glass Spline Network</span> (GSN)</h2>
+          <p class="muted">Our own model. It isn&rsquo;t a neural network, and it isn&rsquo;t a pile of tables with trims stacked on top.</p>
+          <p class="why-note">Patent pending.</p>
+        </div>
+        <div class="r-prose">
+          <p>Most ECU maps are 3D, meaning two inputs and the value you&rsquo;re tuning, and anything the table can&rsquo;t cover gets patched with trims. The GSN tunes in 4D. For each cam lobe it holds fuel or ignition as one continuous surface over rpm, manifold pressure and the cam angle we actually measure.</p>
+          <p>It only changes what your logs can back up, and every change traces back to the data behind it. Where the data is thin, it leaves your current tune alone rather than guess. Nothing goes to the car until it passes our checks and one of our tuners approves it.</p>
+          <p>It&rsquo;s also small and quick. A turbo map lookup takes about 1.6 to 3.0&nbsp;&micro;s on a 600&nbsp;MHz microcontroller. For KPro cars we write the result into normal KPro tables, so you can open your tune and read it like any other.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="results">
+      <div class="wrap">
+        <h2>Results so far</h2>
+        <p class="muted r-intro">Every test gives the GSN and the other methods the same amount of memory and then compares the error. It&rsquo;s the same idea as putting two cars on the same dyno on the same day. Each run has a one-page PDF with the full numbers.</p>
+        <p class="dyno-legend mono"><span class="k gsn">GSN</span><span class="k other">Best other method</span><span class="k alt">Other methods</span></p>
+        <article class="sheet">
+          <header class="sheet-head mono"><span>Run 01</span><span>Dec 21&ndash;26, 2026</span><span class="r-tag pp">Patent pending</span></header>
+          <div class="sheet-body">
+            <div class="sheet-text">
+              <h3>Turbo compressor maps</h3>
+              <p>A turbo controller is constantly reading its compressor map for efficiency, shaft speed, airflow and pressure ratio, and an ECU keeps each of those in a small table. On the surface the numbers look almost too good. On model maps the GSN&rsquo;s worst error was 11 to 900 times smaller than a standard ECU table holding the same 256 numbers. A real published Garrett map is a tougher test and the gap shrinks a lot, yet it&rsquo;s still there. It was about 2 to 6 times better than the ECU table on three of the four lookups, and about even on airflow.</p>
+              <p class="r-caveat">Other good methods beat a plain ECU table by a wide margin too. Against the best of them we&rsquo;re about 1.1 to 1.3 times better on real maps, and only when the map has enough measured speed lines (about 8 or more). On a map with 5 lines we tied or lost.</p>
+              <p class="r-links"><a href="research/turbo-maps-EN.pdf">One-page summary (PDF)</a></p>
+            </div>
+            <div class="sheet-charts"><figure class="dyno" aria-label="Model maps chart" data-chart='{"type": "range", "log": true, "min": 1, "max": 1000, "ticks": [1, 10, 100, 1000], "tickFmt": "x", "fmt": "x", "base": {"v": 1, "label": "ECU table"}, "axis": "times lower worst-case error than a standard ECU table", "rows": [{"label": "Best other method", "lo": 8, "hi": 210, "kind": "other"}, {"label": "GSN", "lo": 11, "hi": 900, "mid": 114, "kind": "gsn"}]}'><figcaption>Model maps, 256 numbers, 12 cases</figcaption></figure><figure class="dyno" aria-label="Real map chart" data-chart='{"type": "bars", "compact": true, "min": 0, "max": 5, "ticks": [0, 1, 2, 3, 4, 5], "tickFmt": "x", "fmt": "x", "base": {"v": 1, "label": "ECU table"}, "axis": "times lower worst-case error than an ECU table built from the same points", "groups": [{"label": "Efficiency", "rows": [{"v": 2.1, "kind": "gsn"}, {"v": 1.6, "kind": "other"}]}, {"label": "Shaft speed", "rows": [{"v": 2.5, "kind": "gsn"}, {"v": 2.5, "kind": "other"}]}, {"label": "Airflow", "rows": [{"v": 1.0, "kind": "gsn"}, {"v": 1.0, "kind": "other"}]}, {"label": "Pressure ratio", "rows": [{"v": 4.0, "kind": "gsn"}, {"v": 3.4, "kind": "other"}]}]}'><figcaption>Real Garrett GBC17 map, 256 numbers, held-out speed lines</figcaption></figure></div>
+          </div>
+        </article>
+        <article class="sheet">
+          <header class="sheet-head mono"><span>Run 02</span><span>Dec 21, 2026</span><span class="r-tag open">Open result</span></header>
+          <div class="sheet-body">
+            <div class="sheet-text">
+              <h3>Steam property tables</h3>
+              <p>Steam tables aren&rsquo;t a car problem, which is exactly why we tried them. The pass mark comes from the international steam standard (IAPWS), not from us, so we aren&rsquo;t grading our own work. The GSN hit those accuracy targets with about 500 stored numbers per property, where the most compact standard method (Chebyshev) needed about 1,050 for temperature and volume. On entropy the two are about even.</p>
+              <p class="r-caveat">Speed is where we don&rsquo;t win. The fastest industry table method is still 10 to 30% quicker, and past about 3,000 stored numbers Chebyshev pulls ahead on accuracy too.</p>
+              <p class="r-links"><a href="research/steam-tables-EN.pdf">One-page summary (PDF)</a></p>
+            </div>
+            <div class="sheet-charts"><figure class="dyno" aria-label="Memory chart" data-chart='{"type": "bars", "compact": true, "min": 0, "max": 1200, "ticks": [0, 300, 600, 900, 1200], "fmt": "n", "axis": "stored numbers per property to meet the IAPWS targets (fewer is better)", "groups": [{"label": "Temperature", "rows": [{"v": 502, "kind": "gsn"}, {"v": 1058, "kind": "other"}]}, {"label": "Volume", "rows": [{"v": 502, "kind": "gsn"}, {"v": 1058, "kind": "other"}]}, {"label": "Entropy", "rows": [{"v": 500, "kind": "gsn"}, {"v": 552, "kind": "other"}]}]}'><figcaption>Memory to meet the IAPWS accuracy targets</figcaption></figure><figure class="dyno" aria-label="Speed chart" data-chart='{"type": "bars", "min": 0, "max": 150, "ticks": [0, 30, 60, 90, 120, 150], "fmt": "ns", "axis": "ns per temperature lookup in C++ (lower is better)", "rows": [{"label": "Bicubic table", "v": 63, "kind": "alt"}, {"label": "SBTL-type table", "v": 64, "kind": "alt"}, {"label": "GSN", "v": 71, "kind": "gsn"}, {"label": "Chebyshev", "v": 113, "kind": "other"}]}'><figcaption>Lookup speed, one core</figcaption></figure></div>
+          </div>
+        </article>
+        <article class="sheet">
+          <header class="sheet-head mono"><span>Run 03</span><span>Dec 21, 2026</span><span class="r-tag open">Open result</span></header>
+          <div class="sheet-body">
+            <div class="sheet-text">
+              <h3>Proton structure (GPDs)</h3>
+              <p>Generalized parton distributions (GPDs) describe how quarks and gluons are spread out inside the proton, and physics software looks them up millions of times. At the same compact size, the GSN&rsquo;s worst error was 1.4 to 12 times smaller than the best Chebyshev tables across 13 published model surfaces. We then locked the settings in ahead of time and tried three new surfaces, and it held up on all three.</p>
+              <p class="r-caveat">That headline overstates it a bit. The fairer number is how much less memory it takes to reach the same accuracy, and that&rsquo;s only 1.0 to 2.5 times. When both methods get lots of memory, Chebyshev ties or wins on some surfaces.</p>
+              <p class="r-links"><a href="research/proton-structure-EN.pdf">One-page summary (PDF)</a></p>
+            </div>
+            <div class="sheet-charts"><figure class="dyno" aria-label="Advantage chart" data-chart='{"type": "range", "log": true, "min": 1, "max": 20, "ticks": [1, 2, 5, 10, 20], "tickFmt": "x", "fmt": "x", "base": {"v": 1, "label": "Chebyshev"}, "axis": "GSN advantage over the best Chebyshev table, 13 surfaces", "rows": [{"label": "Error, same size", "lo": 1.4, "hi": 12, "mid": 2.8, "kind": "gsn"}, {"label": "Memory, same accuracy", "lo": 1.0, "hi": 2.5, "kind": "gsn"}]}'><figcaption>Compact sizes, 800&ndash;2,240 values</figcaption></figure><figure class="dyno" aria-label="Speed chart" data-chart='{"type": "bars", "min": 0, "max": 250, "ticks": [0, 50, 100, 150, 200, 250], "fmt": "ns", "axis": "ns per random lookup at 4,100 values (lower is better)", "rows": [{"label": "GSN", "v": 87, "kind": "gsn"}, {"label": "Chebyshev", "v": 223, "kind": "other"}]}'><figcaption>Lookup speed at 4,100 values, one core</figcaption></figure></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="limits">
+      <div class="wrap two-col">
+        <div>
+          <h2>What we haven&rsquo;t proven yet</h2>
+        </div>
+        <div class="r-prose">
+          <p>None of this has been peer reviewed, and we&rsquo;d rather say that up front than have someone find it later. Most of the test surfaces come from published models rather than measurements; the turbo work is the exception, with three real published maps. On some problems a standard method ties us or wins, and each PDF says exactly where.</p>
+          <p>We built and timed every method ourselves, on one machine. We tried to make the comparison as fair as we could, but we still set it up ourselves, so if you want to check the numbers, please do.</p>
+          <p class="muted">The steam and proton results are open for anyone to cite and build on. That&rsquo;s general physics, and we think it should stay open. The turbo results are patent pending.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="wrap">
+        <h2>Questions about the numbers?</h2>
+        <div class="actions"><a class="btn" href="mailto:contact@ignisyn-systems.com">contact@ignisyn-systems.com</a><a class="btn ghost" href="contact.html?service=tune">Get a tune quote</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>&copy; <span id="year">2026</span> Ignisyn Systems</span>
+      <span><a href="tuning.html">Remote tuning</a> &middot; <a href="logs.html">Log analysis</a> &middot; <a href="research.html">Research</a> &middot; <a href="mailto:contact@ignisyn-systems.com">contact@ignisyn-systems.com</a></span>
+    </div>
+  </footer>
+  <div class="draft-tag" role="note">Prototype draft &middot; not the live site</div>
+  <script src="flow.js?v=10"></script>
+  <script src="site.js?v=11"></script>
+  <script src="research-charts.js?v=6"></script>
+</body>
+</html>

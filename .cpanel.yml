@@ -5,4 +5,4 @@ deployment:
   tasks:
     - export DEPLOYPATH=$HOME/public_html/
     - /bin/mkdir -p $DEPLOYPATH
-    - /bin/cp -R *.html *.js *.css *.png *.svg ja $DEPLOYPATH
+    - /bin/cp -R *.html *.js *.css *.png *.svg ja research $DEPLOYPATH

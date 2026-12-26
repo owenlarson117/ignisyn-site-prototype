@@ -1,0 +1,6 @@
+# Keep the research PDFs out of search results until launch (like the noindex tag on the pages).
+<IfModule mod_headers.c>
+  <FilesMatch "\.pdf$">
+    Header set X-Robots-Tag "noindex, nofollow"
+  </FilesMatch>
+</IfModule>
