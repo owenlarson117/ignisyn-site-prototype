@@ -62,9 +62,10 @@
           <p class="why-note">Patent pending.</p>
         </div>
         <div class="r-prose">
-          <p>Most ECU maps are 3D, meaning two inputs and the value you&rsquo;re tuning, and anything the table can&rsquo;t cover gets patched with trims. The GSN tunes in 4D. For each cam lobe it holds fuel or ignition as one continuous surface over rpm, manifold pressure and the cam angle we actually measure.</p>
-          <p>It only changes what your logs can back up, and every change traces back to the data behind it. Where the data is thin, it leaves your current tune alone rather than guess. Nothing goes to the car until it passes our checks and one of our tuners approves it.</p>
-          <p>It&rsquo;s also small and quick. A turbo map lookup takes about 1.6 to 3.0&nbsp;&micro;s on a 600&nbsp;MHz microcontroller. For KPro cars we write the result into normal KPro tables, so you can open your tune and read it like any other.</p>
+          <p>Most ECUs work in 3D, meaning two inputs and the value you&rsquo;re tuning. Anything the table can&rsquo;t cover gets patched with trims. The GSN tunes in 4D. For each cam lobe, it holds fuel or ignition as a continuous surface over RPM and airflow, at any cam angle.</p>
+          <p>It&rsquo;s interpretable by design. Every value traces back to the input, so if a number looks wrong, we can find out exactly why. It only changes what your logs can prove, and where the data is thin, it leaves it alone. Nothing goes to the car until it passes our checks and our tuners approve it.</p>
+          <p>The GSN is modular as well. The same model handles our engine maps and all three tests below, and can be combined with other methods.</p>
+          <p>It&rsquo;s very small and very fast. A turbo map lookup takes about 1.6 to 3.0&nbsp;&micro;s on a 600&nbsp;MHz microcontroller. For KPro cars we write the result into normal KPro tables, so you can open your tune and read it like any other.</p>
         </div>
       </div>
     </section>
