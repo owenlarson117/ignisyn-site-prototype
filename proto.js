@@ -334,10 +334,11 @@ if (renderer) {
     if (readout) {
       if (cellMode) {
         const k = cj * (S.NX + 1) + ci;
-        const val = toCam > 0.5 ? 'cam ' + camAdvance(hu, hv).toFixed(1) + '°'
-          : toTiming > 0.5 ? 'timing ' + (curH[k] * 42 + 4).toFixed(1) + '°'
+        const ja = (document.documentElement.lang === 'ja');
+        const val = toCam > 0.5 ? (ja ? 'カム ' : 'cam ') + camAdvance(hu, hv).toFixed(1) + '°'
+          : toTiming > 0.5 ? (ja ? '点火時期 ' : 'timing ') + (curH[k] * 42 + 4).toFixed(1) + '°'
           : 'VE ' + Math.round(veAt(curH[k])) + '%';
-        readout.textContent = rpmAt(hu).toLocaleString() + ' rpm · ' + loadAt(hv) + '% load · ' + val;
+        readout.textContent = rpmAt(hu).toLocaleString() + (ja ? ' rpm · 負荷 ' + loadAt(hv) + '% · ' : ' rpm · ' + loadAt(hv) + '% load · ') + val;
         readout.style.transform = 'translate(' + (clientX + 16) + 'px,' + (clientY + 16) + 'px)';
         readout.style.opacity = hover.toFixed(2);
       } else readout.style.opacity = 0;
