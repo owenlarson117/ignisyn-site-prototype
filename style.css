@@ -55,6 +55,8 @@ p { margin: 0 0 14px; }
 .menu a { color: var(--muted); text-decoration: none; font-size: 15px; }
 .menu a:hover, .menu a[aria-current="page"] { color: var(--text); }
 .menu .btn { color: var(--bg); }
+@media (min-width: 821px) { .menu a { white-space: nowrap; } }
+@media (min-width: 821px) and (max-width: 960px) { .menu { gap: 16px; } }
 
 .menu-toggle { display: none; background: none; border: 1px solid var(--line-2); color: var(--text); border-radius: 8px; padding: 6px 12px; font: inherit; font-size: 14px; }
 
@@ -417,3 +419,10 @@ html[lang="ja"] .r-tag { letter-spacing: .02em; }
 .dyno .axis-note { font: 11px/1.4 "IBM Plex Mono", ui-monospace, monospace; color: #8a8580; margin: 2px 0 0; text-align: right; }
 html[lang="ja"] .dyno .rlabel, html[lang="ja"] .dyno .glabel { font-family: "Noto Sans JP", sans-serif; }
 @media (max-width: 960px) { .sheet-body { grid-template-columns: 1fr; } }
+
+/* Notice shown when the device has animation effects turned off */
+.motion-note { position: absolute; left: 12px; top: 76px; width: max-content; z-index: 15; display: flex; align-items: center; gap: 14px; max-width: min(640px, calc(100vw - 24px)); padding: 10px 12px 10px 14px; background: var(--panel); border: 1px solid var(--line-2); border-left: 3px solid var(--gold); border-radius: 10px; box-shadow: 0 4px 16px rgba(0,0,0,.4); }
+@media (min-width: 901px) { .motion-note { left: var(--pad); max-width: min(560px, 44vw); } body:has(.cam-stage) .motion-note { max-width: min(560px, calc(100vw - 584px - 2 * var(--pad))); } }
+.motion-note p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--text); }
+.motion-note button { flex: none; min-height: 32px; padding: 4px 12px; font: 600 13px var(--body); color: var(--text); background: none; border: 1px solid var(--line-2); border-radius: 999px; cursor: pointer; }
+.motion-note button:hover { border-color: var(--text); }

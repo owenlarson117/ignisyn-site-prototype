@@ -125,3 +125,28 @@ if (/[?&]draft(=|&|$)/.test(location.search)) document.documentElement.classList
     });
   });
 })();
+
+// Pages with an animated map: say so when the device has animation effects turned off,
+// because the animations are cut down there and can look stuck.
+// English pages only until a native speaker has checked the Japanese text.
+(function () {
+  if (document.documentElement.lang === 'ja') return;
+  if (!document.getElementById('gl') || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  try { if (sessionStorage.getItem('motion-note-closed')) return; } catch (e) {}
+  var win = /Windows/.test(navigator.userAgent);
+  var note = document.createElement('div');
+  note.className = 'motion-note';
+  note.setAttribute('role', 'status');
+  var text = document.createElement('p');
+  text.textContent = 'Animation effects are turned off on your device, so the animations on this page do not play in full. ' +
+    (win ? 'To see them, open Windows Settings > Accessibility > Visual effects, turn on Animation effects, then reload this page.' : 'To see them, turn animations on in your device settings, then reload this page.');
+  var close = document.createElement('button');
+  close.type = 'button';
+  close.textContent = 'Close';
+  close.addEventListener('click', function () {
+    note.remove();
+    try { sessionStorage.setItem('motion-note-closed', '1'); } catch (e) {}
+  });
+  note.appendChild(text); note.appendChild(close);
+  document.body.appendChild(note);
+})();
