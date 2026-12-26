@@ -53,7 +53,7 @@ if (sec && svg) {
     c.y0 = y0; c.yOf = yOf;
     el('rect', { x: X0, y: y0, width: X1 - X0, height: CH, class: 'plot-bg' });
     for (let g = 1; g < 4; g++) el('line', { x1: X0, x2: X1, y1: y0 + (CH * g) / 4, y2: y0 + (CH * g) / 4, class: 'grid' });
-    el('text', { x: 8, y: y0 + 16, class: 'ch-label' }).textContent = c.label;
+    el('text', { x: 8, y: y0 + CH / 2 + 4, class: 'ch-label' }).textContent = c.label;
     el('text', { x: X0 - 6, y: y0 + 10, class: 'axis', 'text-anchor': 'end' }).textContent = c.fmt(c.max);
     el('text', { x: X0 - 6, y: y0 + CH, class: 'axis', 'text-anchor': 'end' }).textContent = c.fmt(c.min);
     const g = el('g', { 'clip-path': 'url(#log-clip)' });

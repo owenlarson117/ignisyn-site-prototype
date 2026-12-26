@@ -185,11 +185,12 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .hero.home { min-height: 100svh; display: flex; align-items: flex-end; border-bottom: 0; }
 .hero.home::after { background: radial-gradient(120% 90% at 30% 100%, rgba(10,10,13,.85) 0%, rgba(10,10,13,.35) 55%, rgba(10,10,13,0) 100%), linear-gradient(0deg, var(--bg) 0%, transparent 22%); }
 .hero.home .wrap { width: 100%; max-width: none; padding-bottom: clamp(72px, 13vh, 140px); }
-.brand-title { font-size: clamp(28px, 6.1vw, 105px); line-height: .86; letter-spacing: -0.045em; margin: 0 0 28px; }
+.brand-title { font-size: clamp(28px, 6.1vw, 105px); line-height: 1.04; letter-spacing: -0.025em; margin: 0 0 28px; }
 .brand-title span { display: block; animation: rise 1.4s cubic-bezier(.16,1,.3,1) both; }
 .brand-title .l2 {
   background: linear-gradient(100deg, var(--ember), var(--gold) 45%, var(--cool) 90%);
   background-size: 220% 100%;
+  padding-bottom: .16em; margin-bottom: -.16em; /* the gradient only paints inside this box, so leave room for the tail of the y */
   -webkit-background-clip: text; background-clip: text; color: transparent;
   animation: rise 1.4s .12s cubic-bezier(.16,1,.3,1) both, shift 9s ease-in-out infinite alternate;
 }
@@ -349,6 +350,7 @@ html[lang="ja"] .lede, html[lang="ja"] p { line-height: 1.8; }
 /* Why Ignisyn */
 .why { position: relative; background: var(--bg); }
 .why-lede { max-width: 62ch; }
+.why .policy h3 { line-height: 1.25; }
 .why-proof { max-width: 80ch; margin: 24px 0 0; }
 .why-note { font-size: 13px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; margin: 16px 0 0; }
 .why-gsn { max-width: 80ch; margin: 16px 0 0; }
