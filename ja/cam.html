@@ -79,6 +79,7 @@
       .cam-panel { position: relative; }
       .cam-panel::before { content: ""; position: absolute; inset: -72px calc(-1 * var(--pad)) -48px; z-index: -1; pointer-events: none; background: linear-gradient(0deg, rgba(10,10,13,.94) calc(100% - 84px), transparent); }
       .cam-stage .spacer { display: none; }
+      .modes { display: none; }   /* phones have no hover, and the note covered the gear buttons */
     }
   </style>
   <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }</script>
