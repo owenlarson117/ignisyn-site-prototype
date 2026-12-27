@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600;125,700;125,800&family=Manrope:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v=18">
+  <link rel="stylesheet" href="../style.css?v=19">
   <script>document.documentElement.className = 'js';</script>
   <script>
     // Scale the three full-screen panels with the window (designed at 1440 x 900), so they fit a short
@@ -172,10 +172,12 @@
 
     @media (max-width: 820px) {
       .hud { display: none; }
-      .p-hero::before { background: linear-gradient(0deg, rgba(10,10,13,.9) 0%, rgba(10,10,13,.4) 50%, transparent 80%); }
+      /* the text sits over the map here, so each text block carries its own dark backing that fades out just above it */
+      .p-hero::before { display: none; }
+      .p-hero .wrap::before { content: ""; position: absolute; inset: -72px 0 0; z-index: -1; pointer-events: none; background: linear-gradient(0deg, rgba(10,10,13,.92) calc(100% - 84px), transparent); }
       .pin { grid-template-columns: 1fr; align-items: end; }
       .pin .spacer { display: none; }
-      .panel { padding: 0 var(--pad) 28px; max-width: none; background: linear-gradient(0deg, rgba(10,10,13,.95) 60%, transparent); padding-top: 80px; }
+      .panel { padding: 0 var(--pad) 28px; max-width: none; background: linear-gradient(0deg, rgba(10,10,13,.94) calc(100% - 84px), transparent); padding-top: 80px; }
       .stage { display: none; }
       .stage.active { display: block; }
     }
@@ -310,7 +312,7 @@
   <div id="readout" class="mono" aria-hidden="true"></div>
 
   <script src="../site.js?v=13"></script>
-  <script type="module" src="../proto.js?v=12"></script>
+  <script type="module" src="../proto.js?v=13"></script>
   <script src="../logs.js?v=12"></script>
 </body>
 </html>
