@@ -35,7 +35,7 @@ if (sec && svg) {
   const charts = [
     { key: 'rpm', label: 'RPM', min: 2000, max: 9000, color: '#ffb35c', fmt: (v) => Math.round(v).toLocaleString() },
     { key: 'afr', label: 'AFR', min: 11.5, max: 16.5, color: '#79d3ff', fmt: (v) => v.toFixed(1), target: true },
-    { key: 'ign', label: 'Ignition °', min: 8, max: 40, color: '#ff7a45', fmt: (v) => v.toFixed(1) },
+    { key: 'ign', label: (document.documentElement.lang === 'ja') ? '点火時期 °' : 'Ignition °', min: 8, max: 40, color: '#ff7a45', fmt: (v) => v.toFixed(1) },
     { key: 'iat', label: 'IAT °C', min: 30, max: 44, color: '#c3a6ff', fmt: (v) => v.toFixed(0) }
   ];
   const H = TOP + charts.length * (CH + GAP);
@@ -137,7 +137,7 @@ if (sec && svg) {
     const row = rowAt(tShow);
     if (readout) {
       const txt = tShow.toFixed(2) + ' s · ' + Math.round(row.rpm).toLocaleString() + ' rpm · AFR ' + row.afr.toFixed(1) +
-        (row.tgt ? ' / ' + row.tgt.toFixed(1) : '') + ' · ign ' + row.ign.toFixed(1) + '° · IAT ' + row.iat.toFixed(0) + '°C';
+        (row.tgt ? ' / ' + row.tgt.toFixed(1) : '') + ((document.documentElement.lang === 'ja') ? ' · 点火時期 ' : ' · ign ') + row.ign.toFixed(1) + '° · IAT ' + row.iat.toFixed(0) + '°C';
       if (readout.textContent !== txt) readout.textContent = txt;
     }
     findings.forEach((f) => f.g.classList.toggle('on', finished || prog >= f.frac - 0.005));
