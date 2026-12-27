@@ -37,7 +37,7 @@
     })();
   </script>
   <style>
-    #gl { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; z-index: 0; pointer-events: none; }
+    #gl { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; display: block; z-index: 0; pointer-events: none; }
     .no-gl #gl { display: none; }
     main, .foot { position: relative; z-index: 1; }
     .mono { font-family: "IBM Plex Mono", monospace; }
@@ -171,9 +171,14 @@
 
     @media (max-width: 820px) {
       .hud { display: none; }
-      /* the text sits over the map here, so each text block carries its own dark backing that fades out just above it */
+      /* the text sits over the map here, so each text block carries its own backing: the map is blurred and darkened behind it, fading in just above it */
       .p-hero::before { display: none; }
-      .p-hero .wrap::before { content: ""; position: absolute; inset: -72px 0 0; z-index: -1; pointer-events: none; background: linear-gradient(0deg, rgba(10,10,13,.92) calc(100% - 84px), transparent); }
+      .p-hero .wrap { padding-top: 84px; }   /* a long intro on a small phone starts below the header */
+      .p-hero .wrap::before {
+        content: ""; position: absolute; inset: 24px 0 0; z-index: -1; pointer-events: none; background: rgba(10,10,13,.66);
+        -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+        -webkit-mask-image: linear-gradient(0deg, #000 calc(100% - 52px), transparent); mask-image: linear-gradient(0deg, #000 calc(100% - 52px), transparent);
+      }
       .pin { grid-template-columns: 1fr; align-items: end; }
       .pin .spacer { display: none; }
       .panel { padding: 0 var(--pad) 28px; max-width: none; background: linear-gradient(0deg, rgba(10,10,13,.94) calc(100% - 84px), transparent); padding-top: 80px; }
