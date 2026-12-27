@@ -347,7 +347,7 @@ if (renderer) {
     // placement
     const heroX = wide ? 3.8 * ar : 0, tunX = wide ? -4.8 * ar : 0;   // further right on the opening screen, further left beside the steps
     S.group.position.x = lerp(heroX, tunX, e);
-    S.group.position.y = wide ? 0 : lerp(0.6, 1.4, e);
+    S.group.position.y = wide ? 0 : lerp(2.6, 1.9, e);   // on a phone the text is below, so lift the map clear of it
     S.group.rotation.y = lerp(-0.5 + 0.08 * Math.sin(time * 0.15), -0.35 + (s / STAGES) * 0.4, e);
     // turn the map around for the timing step so the high-load edge (where it knocked) faces you
     S.group.rotation.y += Math.PI * 0.85 * toTiming * (1 - toCam);

@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600;125,700;125,800&family=Manrope:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=17">
+  <link rel="stylesheet" href="style.css?v=19">
   <script>document.documentElement.className = 'js';</script>
   <style>
     #gl { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; z-index: 0; pointer-events: none; }
@@ -73,8 +73,12 @@
 
     @media (max-width: 900px) {
       .cam-stage { grid-template-columns: 1fr; padding-top: 46vh; }
-      .cam-stage::before { background: linear-gradient(0deg, rgba(10,10,13,.95) 55%, transparent 75%); }
+      /* dark backing that belongs to the text, so it stays behind it while the page scrolls over the map */
+      .cam-stage::before { display: none; }
+      .cam-panel { position: relative; }
+      .cam-panel::before { content: ""; position: absolute; inset: -72px calc(-1 * var(--pad)) -48px; z-index: -1; pointer-events: none; background: linear-gradient(0deg, rgba(10,10,13,.94) calc(100% - 84px), transparent); }
       .cam-stage .spacer { display: none; }
+      .modes { display: none; }   /* phones have no hover, and the note covered the gear buttons */
     }
   </style>
   <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }</script>
