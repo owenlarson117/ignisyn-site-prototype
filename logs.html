@@ -11,38 +11,32 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Ignisyn Systems">
   <meta property="og:title" content="Log analysis | Ignisyn Systems">
-  <meta property="og:description" content="Upload your datalogs and get a written report back. We check your sensors, fuel in every cell you drove, knock, VTEC and fuel trims, and tell you what we'd change.">
+  <meta property="og:description" content="Upload your datalogs and get a written report back. We look for the cause, not just the lean spots. We check your sensors, fuel trims, VTEC, knock and fueling, and tell you what we'd change.">
   <meta property="og:url" content="https://ignisyn-systems.com/logs.html">
   <meta property="og:image" content="https://ignisyn-systems.com/og-image-2.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <title>Log analysis | Ignisyn Systems</title>
-  <meta name="description" content="Upload your datalogs and get a written report back. We check your sensors, fuel in every cell you drove, knock, VTEC and fuel trims, and tell you what we'd change.">
+  <meta name="description" content="Upload your datalogs and get a written report back. We look for the cause, not just the lean spots. We check your sensors, fuel trims, VTEC, knock and fueling, and tell you what we'd change.">
   <meta name="robots" content="noindex, nofollow">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600;125,700;125,800&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=19">
   <style>
-    .report-ex { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 32px; align-items: start; margin-top: 28px; }
-    .maps { display: grid; grid-template-columns: minmax(0, 1fr) 132px; gap: 24px; align-items: start; background: #0d0d12; border: 1px solid var(--line-2); border-radius: 14px; padding: 20px; }
-    .cells { border-collapse: separate; border-spacing: 2px; width: 100%; table-layout: fixed; font-variant-numeric: tabular-nums; font-size: 13px; line-height: 1.2; }
-    .cells caption { text-align: left; font-weight: 600; font-size: 14px; padding: 0 2px 8px; }
-    .cells th { font-weight: 500; color: var(--muted); padding: 5px 2px; text-align: center; }
-    .cells tbody th { text-align: right; padding-right: 6px; }
-    .cells td { text-align: center; padding: 6px 0; border-radius: 3px; background: #15151b; color: #fff; }
-    .cells td.thin { color: var(--muted); }
-    .map-key { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--muted); margin: 0; }
-    .map-key i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 7px; vertical-align: -1px; }
-    .sum { margin: 0; }
-    .sum div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
-    .sum dt { color: var(--muted); white-space: nowrap; }
-    .sum dd { margin: 0; text-align: right; font-weight: 600; }
+    .ex-lede { max-width: 70ch; }
+    .ex { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 32px; align-items: start; margin-top: 28px; }
+    .ex-chart { margin: 0; background: #0d0d12; border: 1px solid var(--line-2); border-radius: 14px; padding: 16px; }
+    .ex-chart figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+    .trace { display: block; width: 100%; height: auto; font-family: var(--body); }
+    .trace.narrow { display: none; }
+    .trace .lab { fill: #cfc9c1; font-weight: 600; }
+    .trace .ax { fill: #a39d95; }
     .ex-note { max-width: 80ch; margin: 20px 0 0; }
     .limits p { color: #cfc9c1; max-width: 72ch; }
-    @media (max-width: 960px) { .report-ex { grid-template-columns: 1fr; } }
-    @media (max-width: 560px) { .maps { grid-template-columns: 1fr; padding: 12px 8px; } .cells { font-size: 11px; border-spacing: 1px; } .cells.hi { max-width: 150px; } }
+    @media (max-width: 960px) { .ex { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) { .ex-chart { padding: 12px 8px; } .trace.wide { display: none; } .trace.narrow { display: block; } }
   </style>
   <script>document.documentElement.className = 'js';</script>
 </head>
@@ -86,77 +80,118 @@
     <section class="section">
       <div class="wrap">
         <h2>What we check</h2>
-        <p class="muted why-lede">We built our own tools to read the whole log, every channel and every cell you drove. Then we go through the results and write up what we found, how much it matters, and what we'd change.</p>
+        <p class="muted why-lede">Seeing that a cell runs lean is the easy part. The harder part is finding out why, and whether the fix belongs in the fuel table at all. We built our own tools to read every channel in the log, then we go through the results and write up what we found and what we'd change.</p>
         <div class="policy three">
           <div><h3>Sensors first</h3><p>Wideband, battery voltage, coolant, intake air, barometer and cam angle. If the wideband froze or wasn't ready, we hold back the fuel and knock findings and tell you to fix it first, because those numbers would be wrong.</p></div>
-          <div><h3>Fuel in every cell you drove</h3><p>Measured air/fuel ratio against the tune's own target, cell by cell, with low cam and high cam kept apart. We also total it for idle, cruise, part load and full load.</p></div>
-          <div><h3>Knock</h3><p>Where the ECU pulled timing for knock, by rpm and load, how many degrees it took out, and how often.</p></div>
+          <div><h3>Knock</h3><p>Where the ECU pulled timing, by rpm and load, and how many degrees. Then we look at whether it was knock or just the stock knock logic.</p></div>
+          <div><h3>Fuel trims</h3><p>Every time the short-term trim hit its limit, for how long, and whether it happened right after a fuel cut. A trim stuck at its limit can make a good part of the map look wrong.</p></div>
           <div><h3>VTEC</h3><p>The rpm where it engages and releases, how long the oil pressure takes to follow the solenoid, and how much the fuel jumps when the cam switches at full throttle.</p></div>
-          <div><h3>Fuel trims</h3><p>Every time the short-term trim hit its limit, for how long, and whether it happened right after a fuel cut.</p></div>
-          <div><h3>What to log next</h3><p>A map of which cells have enough data and which don't, so you know what to drive next time.</p></div>
+          <div><h3>Fuel against target</h3><p>Every cell you drove, with low cam and high cam kept apart. We only count steady driving, so a quick throttle change doesn't look like a tune error.</p></div>
+          <div><h3>What to log next</h3><p>Which cells have enough data and which don't, so you know what to drive next time.</p></div>
         </div>
       </div>
     </section>
 
     <section class="section">
       <div class="wrap">
-        <h2>An example from our own car</h2>
-        <p class="muted why-lede">These are two logs from our 2006 RSX Type-S on Hondata KPro, recorded on October 17, 2026. Each number is how far the fuel was from the tune's target in that cell, in percent. Plus is lean and minus is rich.</p>
-        <div class="report-ex">
-          <div class="maps">
-          <table class="cells">
-            <caption>Low cam</caption>
-            <thead><tr><th scope="col">rpm</th><th scope="col">21</th><th scope="col">30</th><th scope="col">41</th><th scope="col">53</th><th scope="col">64</th><th scope="col">76</th><th scope="col">87</th><th scope="col">99</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">750</th><td></td><td style="background:rgba(62,217,157,.42)">&minus;0.6</td><td class="thin">&middot;</td><td class="thin">&middot;</td><td class="thin">&middot;</td><td class="thin">&middot;</td><td></td><td class="thin">&middot;</td></tr>
-              <tr><th scope="row">1,000</th><td style="background:rgba(255,77,94,.42)">+23.5</td><td style="background:rgba(69,214,149,.42)">+0.4</td><td style="background:rgba(150,154,125,.42)">+4.6</td><td style="background:rgba(162,146,121,.42)">+5.2</td><td style="background:rgba(92,197,142,.42)">+1.6</td><td style="background:rgba(210,110,107,.42)">+7.7</td><td></td><td class="thin">&middot;</td></tr>
-              <tr><th scope="row">1,250</th><td class="thin">&middot;</td><td class="thin">&middot;</td><td style="background:rgba(67,216,149,.42)">+0.3</td><td style="background:rgba(70,191,207,.42)">&minus;5.4</td><td style="background:rgba(108,186,137,.42)">+2.4</td><td style="background:rgba(63,215,161,.42)">&minus;1.0</td><td class="thin">&middot;</td><td></td></tr>
-              <tr><th scope="row">1,500</th><td class="thin">&middot;</td><td class="thin">&middot;</td><td style="background:rgba(239,88,99,.42)">+9.2</td><td style="background:rgba(62,217,156,.42)">&minus;0.5</td><td style="background:rgba(148,156,125,.42)">+4.5</td><td style="background:rgba(63,214,162,.42)">&minus;1.1</td><td></td><td class="thin">&middot;</td></tr>
-              <tr><th scope="row">1,750</th><td class="thin">&middot;</td><td style="background:rgba(255,77,94,.42)">+24.2</td><td style="background:rgba(148,156,125,.42)">+4.5</td><td style="background:rgba(102,190,139,.42)">+2.1</td><td style="background:rgba(133,167,130,.42)">+3.7</td><td style="background:rgba(64,211,169,.42)">&minus;1.7</td><td class="thin">&middot;</td><td class="thin">&middot;</td></tr>
-              <tr><th scope="row">2,000</th><td class="thin">&middot;</td><td style="background:rgba(64,209,173,.42)">&minus;2.1</td><td style="background:rgba(68,198,194,.42)">&minus;4.1</td><td style="background:rgba(61,220,151,.42)">0.0</td><td style="background:rgba(67,216,149,.42)">+0.3</td><td style="background:rgba(102,190,139,.42)">+2.1</td><td class="thin">&middot;</td><td></td></tr>
-              <tr><th scope="row">2,250</th><td class="thin">&middot;</td><td class="thin">&middot;</td><td style="background:rgba(78,207,146,.42)">+0.9</td><td style="background:rgba(67,216,149,.42)">+0.3</td><td class="thin">&middot;</td><td style="background:rgba(64,209,172,.42)">&minus;2.0</td><td></td><td></td></tr>
-              <tr><th scope="row">2,500</th><td class="thin">&middot;</td><td class="thin">&middot;</td><td style="background:rgba(77,209,146,.42)">+0.8</td><td style="background:rgba(88,200,143,.42)">+1.4</td><td style="background:rgba(63,212,166,.42)">&minus;1.4</td><td style="background:rgba(64,210,171,.42)">&minus;1.9</td><td></td><td class="thin">&middot;</td></tr>
-              <tr><th scope="row">2,750</th><td class="thin">&middot;</td><td class="thin">&middot;</td><td class="thin">&middot;</td><td style="background:rgba(71,188,213,.42)">&minus;6.0</td><td style="background:rgba(62,215,160,.42)">&minus;0.9</td><td style="background:rgba(65,207,176,.42)">&minus;2.4</td><td style="background:rgba(73,211,148,.42)">+0.6</td><td class="thin">&middot;</td></tr>
-              <tr><th scope="row">3,000</th><td class="thin">&middot;</td><td class="thin">&middot;</td><td style="background:rgba(61,218,154,.42)">&minus;0.3</td><td style="background:rgba(65,206,177,.42)">&minus;2.5</td><td style="background:rgba(65,208,175,.42)">&minus;2.3</td><td style="background:rgba(69,192,204,.42)">&minus;5.1</td><td style="background:rgba(67,201,187,.42)">&minus;3.5</td><td class="thin">&middot;</td></tr>
-              <tr><th scope="row">3,500</th><td class="thin">&middot;</td><td class="thin">&middot;</td><td class="thin">&middot;</td><td style="background:rgba(62,216,159,.42)">&minus;0.8</td><td style="background:rgba(64,209,173,.42)">&minus;2.1</td><td style="background:rgba(64,211,168,.42)">&minus;1.6</td><td style="background:rgba(69,214,149,.42)">+0.4</td><td class="thin">&middot;</td></tr>
-              <tr><th scope="row">4,000</th><td class="thin">&middot;</td><td class="thin">&middot;</td><td class="thin">&middot;</td><td class="thin">&middot;</td><td class="thin">&middot;</td><td style="background:rgba(106,187,138,.42)">+2.3</td><td style="background:rgba(108,186,137,.42)">+2.4</td><td style="background:rgba(63,214,163,.42)">&minus;1.2</td></tr>
-              <tr><th scope="row">4,500</th><td class="thin">&middot;</td><td class="thin">&middot;</td><td class="thin">&middot;</td><td class="thin">&middot;</td><td class="thin">&middot;</td><td class="thin">&middot;</td><td style="background:rgba(146,157,126,.42)">+4.4</td><td style="background:rgba(110,184,137,.42)">+2.5</td></tr>
-            </tbody>
-          </table>
-          <table class="cells hi">
-            <caption>High cam</caption>
-            <thead><tr><th scope="col">rpm</th><th scope="col">99</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">4,500</th><td style="background:rgba(69,214,149,.42)">+0.4</td></tr>
-              <tr><th scope="row">5,000</th><td style="background:rgba(139,163,128,.42)">+4.0</td></tr>
-              <tr><th scope="row">5,250</th><td style="background:rgba(139,163,128,.42)">+4.0</td></tr>
-              <tr><th scope="row">5,500</th><td style="background:rgba(108,186,137,.42)">+2.4</td></tr>
-              <tr><th scope="row">5,750</th><td style="background:rgba(86,201,144,.42)">+1.3</td></tr>
-              <tr><th scope="row">6,000</th><td style="background:rgba(88,200,143,.42)">+1.4</td></tr>
-              <tr><th scope="row">6,250</th><td style="background:rgba(106,187,138,.42)">+2.3</td></tr>
-              <tr><th scope="row">6,500</th><td style="background:rgba(71,213,148,.42)">+0.5</td></tr>
-              <tr><th scope="row">6,750</th><td style="background:rgba(100,191,140,.42)">+2.0</td></tr>
-              <tr><th scope="row">7,000</th><td style="background:rgba(96,194,141,.42)">+1.8</td></tr>
-              <tr><th scope="row">7,400</th><td style="background:rgba(104,189,138,.42)">+2.2</td></tr>
-              <tr><th scope="row">7,700</th><td style="background:rgba(102,190,139,.42)">+2.1</td></tr>
-              <tr><th scope="row">8,500</th><td style="background:rgba(111,183,136,.42)">+2.6</td></tr>
-            </tbody>
-          </table>
-          <p class="map-key"><span><i style="background:#ff4d5e"></i>lean</span><span><i style="background:#3ddc97"></i>on target</span><span><i style="background:#4da6ff"></i>rich</span><span>&middot; driven, but not enough data</span><span>Columns are manifold pressure in kPa</span></p>
+        <h2>The ECU was pulling timing, and it didn't look like knock</h2>
+        <p class="muted ex-lede">On our own 2006 RSX Type-S, KPro was taking timing out at full throttle. In a log that looks like knock, and the usual answer is to take even more timing out. We compared full-throttle pulls from different days first.</p>
+        <div class="ex">
+          <figure class="ex-chart">
+            <svg class="trace wide" viewBox="0 0 640 335" role="img" aria-label="Degrees of timing pulled against rpm. Seven pulls with stock knock logic on follow the same curve, 2 to 4 degrees up to 5,000 rpm and 6.25 degrees above 5,500. Five pulls with it off stay at zero." style="font-size:13px">
+            <text x="34" y="13" class="lab">Timing pulled, degrees</text><rect x="34" y="27" width="596" height="260" fill="#121219"/>
+            <line x1="34" x2="630" y1="287.0" y2="287.0" stroke="#26262f"/><text x="28" y="291.6" class="ax" text-anchor="end">0</text>
+            <line x1="34" x2="630" y1="222.0" y2="222.0" stroke="#26262f"/><text x="28" y="226.6" class="ax" text-anchor="end">2</text>
+            <line x1="34" x2="630" y1="157.0" y2="157.0" stroke="#26262f"/><text x="28" y="161.6" class="ax" text-anchor="end">4</text>
+            <line x1="34" x2="630" y1="92.0" y2="92.0" stroke="#26262f"/><text x="28" y="96.5" class="ax" text-anchor="end">6</text>
+            <line x1="34" x2="630" y1="27.0" y2="27.0" stroke="#26262f"/><text x="28" y="31.6" class="ax" text-anchor="end">8</text>
+            <text x="34.0" y="307" class="ax" text-anchor="middle">3,000</text>
+            <text x="153.2" y="307" class="ax" text-anchor="middle">4,000</text>
+            <text x="272.4" y="307" class="ax" text-anchor="middle">5,000</text>
+            <text x="391.6" y="307" class="ax" text-anchor="middle">6,000</text>
+            <text x="510.8" y="307" class="ax" text-anchor="middle">7,000</text>
+            <text x="630.0" y="307" class="ax" text-anchor="end">8,000</text>
+            <text x="332.0" y="332" class="ax" text-anchor="middle">rpm</text>
+            <path d="M76.9 140.8L93.3 165.1L104.1 173.2L120.9 173.2L136.7 181.4L151.1 181.4L171.6 189.5L189.8 197.6L206.9 205.8L217.2 213.9L222.8 205.8L229.9 197.6L261.8 238.2L280.4 205.8L294.6 148.9L306.8 108.2L326.5 83.9L333.2 83.9L352.1 83.9L371.0 83.9L389.8 83.9L397.3 83.9L424.5 83.9L443.7 83.9L462.6 83.9L474.5 83.9L493.5 83.9L498.8 83.9L526.2 83.9L536.8 83.9L552.8 83.9L558.9 83.9" fill="none" stroke="#ff8a3d" stroke-width="1.8" stroke-linejoin="round" opacity=".75"/>
+            <path d="M57.1 100.1L85.9 157.0L106.4 173.2L118.5 173.2L138.6 173.2L156.5 189.5L173.3 205.8L203.2 205.8L217.5 213.9L237.2 189.5L266.8 230.1L289.1 173.2L310.4 92.0L329.8 83.9L345.5 83.9L366.2 83.9L381.9 83.9L402.0 83.9L413.4 83.9L438.5 83.9L458.5 83.9L473.8 83.9L492.0 83.9L523.7 83.9L539.3 83.9L558.0 83.9L586.7 83.9L598.9 83.9L617.4 83.9L628.4 83.9" fill="none" stroke="#ff8a3d" stroke-width="1.8" stroke-linejoin="round" opacity=".75"/>
+            <path d="M52.3 83.9L67.4 108.2L80.5 132.6L83.8 140.8L108.2 165.1L113.5 165.1L128.3 173.2L125.8 165.1L148.9 173.2L159.6 189.5L164.6 181.4L186.9 189.5L187.2 197.6L210.1 197.6L219.8 197.6L225.8 197.6L256.5 222.0L271.2 213.9L288.7 165.1L308.6 83.9L305.0 92.0L328.4 83.9L334.7 83.9L348.0 83.9L359.3 83.9L372.1 83.9L385.9 83.9L402.6 83.9L415.8 83.9L433.3 83.9L444.4 83.9L456.5 83.9L472.4 83.9L480.3 83.9L492.8 83.9L511.9 83.9L522.9 83.9L531.9 83.9L545.1 83.9L565.9 83.9L581.2 83.9L591.4 83.9L603.7 83.9L622.4 83.9" fill="none" stroke="#ff8a3d" stroke-width="1.8" stroke-linejoin="round" opacity=".75"/>
+            <path d="M45.2 83.9L65.5 108.2L90.4 157.0L109.1 165.1L133.6 173.2L147.9 173.2L159.1 181.4L176.3 189.5L203.5 197.6L225.8 197.6L262.2 222.0L293.3 140.8L306.4 92.0L328.4 83.9L352.6 83.9L371.5 83.9L392.7 83.9L412.7 83.9L429.5 83.9L444.4 83.9L464.7 83.9L480.3 83.9L495.8 83.9L513.4 83.9L526.2 83.9L554.5 83.9L571.2 83.9L588.6 83.9L614.4 83.9" fill="none" stroke="#ff8a3d" stroke-width="1.8" stroke-linejoin="round" opacity=".75"/>
+            <path d="M103.7 173.2L124.7 181.4L136.5 173.2L154.2 181.4L171.4 189.5L188.6 197.6L215.2 213.9L233.3 197.6L261.4 238.2L282.8 205.8L298.0 148.9L304.2 108.2L324.2 83.9L341.0 83.9L364.6 83.9L380.3 83.9L396.1 83.9L421.4 83.9L437.8 83.9L459.9 83.9L481.0 83.9L495.0 83.9L525.4 83.9L540.1 83.9L556.3 83.9L569.5 83.9L590.4 83.9L607.6 83.9L629.4 83.9" fill="none" stroke="#ff8a3d" stroke-width="1.8" stroke-linejoin="round" opacity=".75"/>
+            <path d="M51.8 83.9L85.3 148.9L108.6 173.2L129.9 181.4L152.4 189.5L187.5 222.0L207.8 205.8L227.9 197.6L262.2 238.2L282.4 205.8L307.7 108.2L328.4 83.9L356.7 83.9L379.2 83.9L400.2 83.9L432.7 83.9L449.0 83.9L470.3 83.9L486.1 83.9L509.5 83.9L538.4 83.9L561.5 83.9L576.6 83.9L590.4 83.9L616.4 83.9" fill="none" stroke="#ff8a3d" stroke-width="1.8" stroke-linejoin="round" opacity=".75"/>
+            <path d="M69.0 124.5L75.6 140.8L83.8 157.0L91.6 173.2L99.8 173.2L111.8 181.4L119.8 181.4L128.1 189.5L129.9 181.4L141.2 197.6L146.9 197.6L155.7 189.5L164.1 205.8L175.2 205.8L182.6 197.6L188.1 197.6L196.1 197.6L202.8 205.8L210.4 197.6L219.5 197.6L226.5 197.6L242.2 230.1L255.0 230.1L260.6 222.0L269.6 222.0L275.5 222.0L287.0 181.4L298.5 140.8L310.8 100.1L320.4 83.9L332.3 83.9L340.0 83.9L350.6 83.9L356.2 83.9L363.5 83.9L367.7 83.9L381.9 83.9L383.1 83.9L392.1 83.9L402.6 83.9L410.9 83.9L419.5 83.9L430.8 83.9L439.8 83.9L449.0 83.9L454.4 83.9L466.1 83.9L470.3 83.9L476.7 83.9L485.4 83.9L492.0 83.9L503.4 83.9L507.2 83.9L514.2 83.9L522.9 83.9L530.2 83.9L537.6 83.9L544.3 83.9L560.6 205.8L569.5 213.9L573.9 205.8L579.4 230.1L589.5 213.9L602.8 205.8L614.4 205.8L619.4 230.1L625.4 213.9" fill="none" stroke="#ff8a3d" stroke-width="1.8" stroke-linejoin="round" opacity=".75"/>
+            <line x1="34.0" x2="630.0" y1="287.0" y2="287.0" stroke="#79d3ff" stroke-width="3"/>
+            <text x="624" y="73.9" text-anchor="end" style="fill:#ffb35c;font-weight:600">knock logic on, 7 pulls</text><text x="624" y="278.0" text-anchor="end" style="fill:#79d3ff;font-weight:600">knock logic off, 5 pulls</text></svg>
+            <svg class="trace narrow" viewBox="0 0 350 282" role="img" aria-label="Degrees of timing pulled against rpm. Seven pulls with stock knock logic on follow the same curve, 2 to 4 degrees up to 5,000 rpm and 6.25 degrees above 5,500. Five pulls with it off stay at zero." style="font-size:12px">
+            <text x="24" y="12" class="lab">Timing pulled, degrees</text><rect x="24" y="26" width="316" height="210" fill="#121219"/>
+            <line x1="24" x2="340" y1="236.0" y2="236.0" stroke="#26262f"/><text x="18" y="240.2" class="ax" text-anchor="end">0</text>
+            <line x1="24" x2="340" y1="183.5" y2="183.5" stroke="#26262f"/><text x="18" y="187.7" class="ax" text-anchor="end">2</text>
+            <line x1="24" x2="340" y1="131.0" y2="131.0" stroke="#26262f"/><text x="18" y="135.2" class="ax" text-anchor="end">4</text>
+            <line x1="24" x2="340" y1="78.5" y2="78.5" stroke="#26262f"/><text x="18" y="82.7" class="ax" text-anchor="end">6</text>
+            <line x1="24" x2="340" y1="26.0" y2="26.0" stroke="#26262f"/><text x="18" y="30.2" class="ax" text-anchor="end">8</text>
+            <text x="24.0" y="255" class="ax" text-anchor="middle">3,000</text>
+            <text x="87.2" y="255" class="ax" text-anchor="middle">4,000</text>
+            <text x="150.4" y="255" class="ax" text-anchor="middle">5,000</text>
+            <text x="213.6" y="255" class="ax" text-anchor="middle">6,000</text>
+            <text x="276.8" y="255" class="ax" text-anchor="middle">7,000</text>
+            <text x="340.0" y="255" class="ax" text-anchor="end">8,000</text>
+            <text x="182.0" y="279" class="ax" text-anchor="middle">rpm</text>
+            <path d="M46.7 117.9L55.5 137.6L61.2 144.1L70.1 144.1L78.4 150.7L86.1 150.7L97.0 157.2L106.6 163.8L115.7 170.4L121.1 176.9L124.1 170.4L127.9 163.8L144.8 196.6L154.6 170.4L162.2 124.4L168.6 91.6L179.1 71.9L182.6 71.9L192.6 71.9L202.7 71.9L212.7 71.9L216.6 71.9L231.0 71.9L241.2 71.9L251.3 71.9L257.6 71.9L267.6 71.9L270.4 71.9L284.9 71.9L290.6 71.9L299.1 71.9L302.3 71.9" fill="none" stroke="#ff8a3d" stroke-width="1.8" stroke-linejoin="round" opacity=".75"/>
+            <path d="M36.2 85.1L51.5 131.0L62.4 144.1L68.8 144.1L79.5 144.1L88.9 157.2L97.8 170.4L113.7 170.4L121.3 176.9L131.7 157.2L147.5 190.1L159.3 144.1L170.5 78.5L180.9 71.9L189.2 71.9L200.1 71.9L208.5 71.9L219.1 71.9L225.1 71.9L238.5 71.9L249.1 71.9L257.2 71.9L266.9 71.9L283.7 71.9L291.9 71.9L301.8 71.9L317.1 71.9L323.5 71.9L333.3 71.9L339.2 71.9" fill="none" stroke="#ff8a3d" stroke-width="1.8" stroke-linejoin="round" opacity=".75"/>
+            <path d="M33.7 71.9L41.7 91.6L48.7 111.3L50.4 117.9L63.4 137.6L66.1 137.6L74.0 144.1L72.7 137.6L84.9 144.1L90.6 157.2L93.2 150.7L105.1 157.2L105.2 163.8L117.4 163.8L122.5 163.8L125.7 163.8L142.0 183.5L149.7 176.9L159.0 137.6L169.6 71.9L167.7 78.5L180.1 71.9L183.4 71.9L190.5 71.9L196.5 71.9L203.2 71.9L210.6 71.9L219.4 71.9L226.4 71.9L235.7 71.9L241.6 71.9L248.0 71.9L256.5 71.9L260.6 71.9L267.2 71.9L277.4 71.9L283.2 71.9L288.0 71.9L295.0 71.9L306.0 71.9L314.1 71.9L319.5 71.9L326.1 71.9L336.0 71.9" fill="none" stroke="#ff8a3d" stroke-width="1.8" stroke-linejoin="round" opacity=".75"/>
+            <path d="M29.9 71.9L40.7 91.6L53.9 131.0L63.8 137.6L76.8 144.1L84.4 144.1L90.3 150.7L99.5 157.2L113.8 163.8L125.7 163.8L145.0 183.5L161.5 117.9L168.4 78.5L180.1 71.9L192.9 71.9L203.0 71.9L214.2 71.9L224.8 71.9L233.7 71.9L241.6 71.9L252.4 71.9L260.6 71.9L268.8 71.9L278.2 71.9L284.9 71.9L300.0 71.9L308.9 71.9L318.0 71.9L331.7 71.9" fill="none" stroke="#ff8a3d" stroke-width="1.8" stroke-linejoin="round" opacity=".75"/>
+            <path d="M60.9 144.1L72.1 150.7L78.3 144.1L87.7 150.7L96.8 157.2L106.0 163.8L120.1 176.9L129.7 163.8L144.6 196.6L155.9 170.4L164.0 124.4L167.2 91.6L177.9 71.9L186.8 71.9L199.3 71.9L207.6 71.9L216.0 71.9L229.4 71.9L238.1 71.9L249.8 71.9L261.0 71.9L268.4 71.9L284.5 71.9L292.3 71.9L300.9 71.9L307.9 71.9L319.0 71.9L328.1 71.9L339.7 71.9" fill="none" stroke="#ff8a3d" stroke-width="1.8" stroke-linejoin="round" opacity=".75"/>
+            <path d="M33.4 71.9L51.2 124.4L63.6 144.1L74.9 150.7L86.8 157.2L105.4 183.5L116.2 170.4L126.8 163.8L145.0 196.6L155.7 170.4L169.1 91.6L180.1 71.9L195.1 71.9L207.0 71.9L218.2 71.9L235.4 71.9L244.1 71.9L255.3 71.9L263.7 71.9L276.1 71.9L291.5 71.9L303.7 71.9L311.7 71.9L319.0 71.9L332.8 71.9" fill="none" stroke="#ff8a3d" stroke-width="1.8" stroke-linejoin="round" opacity=".75"/>
+            <path d="M42.5 104.8L46.1 117.9L50.4 131.0L54.5 144.1L58.9 144.1L65.2 150.7L69.5 150.7L73.9 157.2L74.9 150.7L80.9 163.8L83.8 163.8L88.5 157.2L93.0 170.4L98.9 170.4L102.8 163.8L105.7 163.8L109.9 163.8L113.5 170.4L117.5 163.8L122.3 163.8L126.1 163.8L134.4 190.1L141.2 190.1L144.2 183.5L148.9 183.5L152.1 183.5L158.1 150.7L164.2 117.9L170.8 85.1L175.9 71.9L182.1 71.9L186.3 71.9L191.8 71.9L194.8 71.9L198.7 71.9L201.0 71.9L208.5 71.9L209.1 71.9L213.9 71.9L219.4 71.9L223.8 71.9L228.4 71.9L234.4 71.9L239.2 71.9L244.1 71.9L246.9 71.9L253.1 71.9L255.3 71.9L258.7 71.9L263.3 71.9L266.9 71.9L272.9 71.9L274.9 71.9L278.6 71.9L283.2 71.9L287.1 71.9L291.0 71.9L294.6 71.9L303.2 170.4L307.9 176.9L310.3 170.4L313.2 190.1L318.5 176.9L325.6 170.4L331.7 170.4L334.4 190.1L337.6 176.9" fill="none" stroke="#ff8a3d" stroke-width="1.8" stroke-linejoin="round" opacity=".75"/>
+            <line x1="24.0" x2="340.0" y1="236.0" y2="236.0" stroke="#79d3ff" stroke-width="3"/>
+            <text x="334" y="61.9" text-anchor="end" style="fill:#ffb35c;font-weight:600">knock logic on, 7 pulls</text><text x="334" y="227.0" text-anchor="end" style="fill:#79d3ff;font-weight:600">knock logic off, 5 pulls</text></svg>
+            <figcaption>Full-throttle pulls on our RSX. On: May 28 to June 24, 2026. Off: November 28 and December 2, 2026.</figcaption>
+          </figure>
+          <div>
+            <p>Seven pulls on five different days follow the same line. At 4,000 rpm the ECU took out about 3 degrees. At 6,000 rpm it took out 6.25 degrees every time. One pull drops back to about 2 degrees above 7,300 rpm, and the other six stay at 6.25.</p>
+            <p>Real knock changes from pull to pull with heat and fuel. This didn't. It was the stock knock logic taking out a calculated amount for the rpm and load. In the exports where we could read the ECU's own knock counter, it stayed at zero.</p>
+            <p>Across 156 logs with the logic on, it was pulling timing 95% of the time at high load. We turned it off on this car, and the retard went to zero.</p>
           </div>
-          <dl class="sum">
-            <div><dt>Engine running</dt><dd>13 minutes</dd></div>
-            <div><dt>Sensors</dt><dd>All read normal</dd></div>
-            <div><dt>Idle</dt><dd>0.4% rich</dd></div>
-            <div><dt>Cruise</dt><dd>2.3% rich</dd></div>
-            <div><dt>Part load</dt><dd>0.6% lean</dd></div>
-            <div><dt>Full load</dt><dd>2.0% lean</dd></div>
-            <div><dt>Knock retard</dt><dd>None logged</dd></div>
-            <div><dt>VTEC engages</dt><dd>4,464 rpm</dd></div>
-            <div><dt>Log next</dt><dd>More days, and high cam at part throttle</dd></div>
-          </dl>
         </div>
-        <p class="muted ex-note">The averages are close to target, but single cells are not. The two largest, +24.2% and +23.5%, each come from less than a second of driving, so we would want more data there before changing anything. The fuel pump failed on the second drive, so we only used that log up to the point before the pressure first dropped.</p>
+        <p class="muted ex-note">A log alone can't prove an engine never knocked. Turning the logic off also means the ECU won't pull timing if it does knock, so the timing table has to be right for your fuel first. It isn't something to do on every car.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>A warning that lasted a fifth of a second</h2>
+        <div class="ex">
+          <figure class="ex-chart">
+            <svg class="trace wide" viewBox="0 0 640 191" role="img" aria-label="Fuel pressure during a full-throttle pull, dropping from about 51 to 27 psi and back within a quarter of a second" style="font-size:13px">
+            <rect x="40" y="23" width="592" height="130" fill="#121219"/><text x="40" y="17" class="lab">Fuel pressure, psi</text>
+            <line x1="40" x2="632" y1="153.0" y2="153.0" stroke="#26262f"/><text x="34" y="157.6" class="ax" text-anchor="end">0</text>
+            <line x1="40" x2="632" y1="109.7" y2="109.7" stroke="#26262f"/><text x="34" y="114.2" class="ax" text-anchor="end">20</text>
+            <line x1="40" x2="632" y1="66.3" y2="66.3" stroke="#26262f"/><text x="34" y="70.9" class="ax" text-anchor="end">40</text>
+            <line x1="40" x2="632" y1="23.0" y2="23.0" stroke="#26262f"/><text x="34" y="27.6" class="ax" text-anchor="end">60</text>
+            <path d="M40.0 45.2H45.9V39.8H69.6V32.3H93.3V39.7H117.0V44.2H140.6V45.1H164.3V39.7H188.0V37.8H211.7V38.1H235.4V41.5H259.0V42.3H282.7V74.2H306.4V93.7H333.0V35.8H356.7V33.0H380.4V34.9H404.1V38.4H430.7V40.5H454.4V45.0H478.1V44.0H501.8V37.5H525.4V33.0H549.1V40.9H572.8V43.9H596.5V43.0H620.2V41.2H632.0" fill="none" stroke="#ff7a45" stroke-width="2"/>
+            <text x="40.0" y="171" class="ax" text-anchor="middle">0 s</text>
+            <text x="188.0" y="171" class="ax" text-anchor="middle">0.5 s</text>
+            <text x="336.0" y="171" class="ax" text-anchor="middle">1 s</text>
+            <text x="484.0" y="171" class="ax" text-anchor="middle">1.5 s</text>
+            <text x="632.0" y="171" class="ax" text-anchor="middle">2 s</text></svg>
+            <svg class="trace narrow" viewBox="0 0 350 168" role="img" aria-label="Fuel pressure during a full-throttle pull, dropping from about 51 to 27 psi and back within a quarter of a second" style="font-size:12px">
+            <rect x="34" y="22" width="308" height="110" fill="#121219"/><text x="34" y="16" class="lab">Fuel pressure, psi</text>
+            <line x1="34" x2="342" y1="132.0" y2="132.0" stroke="#26262f"/><text x="28" y="136.2" class="ax" text-anchor="end">0</text>
+            <line x1="34" x2="342" y1="95.3" y2="95.3" stroke="#26262f"/><text x="28" y="99.5" class="ax" text-anchor="end">20</text>
+            <line x1="34" x2="342" y1="58.7" y2="58.7" stroke="#26262f"/><text x="28" y="62.9" class="ax" text-anchor="end">40</text>
+            <line x1="34" x2="342" y1="22.0" y2="22.0" stroke="#26262f"/><text x="28" y="26.2" class="ax" text-anchor="end">60</text>
+            <path d="M34.0 40.8H37.1V36.2H49.4V29.8H61.7V36.1H74.0V39.9H86.4V40.7H98.7V36.1H111.0V34.5H123.3V34.8H135.6V37.6H148.0V38.3H160.3V65.3H172.6V81.9H186.5V32.9H198.8V30.5H211.1V32.1H223.4V35.0H237.3V36.8H249.6V40.6H261.9V39.7H274.2V34.3H286.6V30.5H298.9V37.1H311.2V39.7H323.5V38.9H335.8V37.4H342.0" fill="none" stroke="#ff7a45" stroke-width="2"/>
+            <text x="34.0" y="149" class="ax" text-anchor="middle">0 s</text>
+            <text x="111.0" y="149" class="ax" text-anchor="middle">0.5 s</text>
+            <text x="188.0" y="149" class="ax" text-anchor="middle">1 s</text>
+            <text x="265.0" y="149" class="ax" text-anchor="middle">1.5 s</text>
+            <text x="342.0" y="149" class="ax" text-anchor="middle">2 s</text></svg>
+            <figcaption>Two seconds of a full-throttle pull in 3rd gear on the same car, October 17, 2026.</figcaption>
+          </figure>
+          <div>
+            <p>Fuel pressure fell from about 51 psi to 27 and came back. The wideband didn't show it until the pressure had already recovered. Two minutes later the fuel pump circuit failed at 5,800 rpm and the car had to be towed.</p>
+            <p class="muted">We found this by going back through the log afterwards, not while driving. It only shows up because fuel pressure was being logged, so if you have a sensor, log it.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -176,6 +211,7 @@
           <h2>How to send logs</h2>
           <ol class="list">
             <li>Send the KPro <code>.kdl</code> file if you can. It has VTEC and knock channels that a CSV exported from KManager leaves out.</li>
+            <li>Tell us what you felt and roughly when. It helps us find the right few seconds.</li>
             <li>Get the engine fully warm. Logs from more than one day tell us more than one long log.</li>
             <li>If something feels wrong, log it while it happens, not just a cruise around the block.</li>
             <li>Name files so we can tell them apart, e.g. <code>pull-3rd-gear.kdl</code>.</li>

@@ -73,7 +73,7 @@ if (sec && svg) {
   const rowAt = (t) => rows[clamp(Math.round((t / T) * (N - 1)), 0, N - 1)];
   const findings = [
     { id: 'vtec', t: tVtec, chart: 0, text: 'VTEC 5,800' },
-    { id: 'knock', t: tKnock + 0.15, chart: 2, text: (document.documentElement.lang === 'ja') ? 'ノック: 2.5° 遅角' : 'Knock: 2.5° pulled' },
+    { id: 'knock', t: tKnock + 0.15, chart: 2, text: (document.documentElement.lang === 'ja') ? 'ノック: 2.5° 遅角' : 'Timing: 2.5° pulled' },
     { id: 'lean', t: tLean, chart: 1, text: (document.documentElement.lang === 'ja') ? 'リーン: 13.6 / 目標 12.8' : 'Lean: 13.6 vs 12.8' },
     { id: 'iat', t: 5.6, chart: 3, text: (document.documentElement.lang === 'ja') ? '加速中 +7°C' : '+7°C over the pull' }
   ];

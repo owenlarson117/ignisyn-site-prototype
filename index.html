@@ -287,10 +287,10 @@
         <div class="log-copy">
           <h2>Log analysis</h2>
           <p class="tagline">Send a log. Get a report.</p>
-          <p class="muted">We check your sensors first, then fuel in every cell you drove, knock, VTEC and fuel trims. You get back what we found, what we'd change, and what to log next.</p>
+          <p class="muted">Seeing a lean spot is easy. We work out why it's there, from your sensors, fuel trims, VTEC and knock. You get back what we found, what we'd change, and what to log next.</p>
           <ol class="report">
             <li data-id="lean"><span class="sev high">Fix</span><div><b>Lean at 6,100&ndash;6,600 rpm</b><span>13.6 AFR against a 12.8 target. Add fuel in those cells.</span></div></li>
-            <li data-id="knock"><span class="sev mid">Fix</span><div><b>Knock at 4,300 rpm</b><span>The ECU pulled 2.5&deg; for under half a second. Take timing out there.</span></div></li>
+            <li data-id="knock"><span class="sev mid">Check</span><div><b>Timing pulled at 4,300 rpm</b><span>2.5&deg; for under half a second. Find out if it&rsquo;s knock or the stock knock logic.</span></div></li>
             <li data-id="iat"><span class="sev low">Watch</span><div><b>Intake air +7&deg;C over the pull</b><span>Heat soak. Worth checking the intake setup.</span></div></li>
             <li data-id="vtec"><span class="sev ok">OK</span><div><b>VTEC at 5,800 rpm</b><span>Clean crossover, no dip in AFR or timing.</span></div></li>
           </ol>
@@ -317,6 +317,6 @@
 
   <script src="site.js?v=12"></script>
   <script type="module" src="proto.js?v=13"></script>
-  <script src="logs.js?v=12"></script>
+  <script src="logs.js?v=13"></script>
 </body>
 </html>
