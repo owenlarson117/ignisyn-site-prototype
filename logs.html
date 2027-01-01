@@ -11,19 +11,39 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Ignisyn Systems">
   <meta property="og:title" content="Log analysis | Ignisyn Systems">
-  <meta property="og:description" content="Upload your datalogs and get a written report back. We check knock, timing, air/fuel ratio and temperatures, and tell you what we'd change.">
+  <meta property="og:description" content="Upload your datalogs and get a written report back. We check your sensors, fuel in every cell you drove, knock, VTEC and fuel trims, and tell you what we'd change.">
   <meta property="og:url" content="https://ignisyn-systems.com/logs.html">
   <meta property="og:image" content="https://ignisyn-systems.com/og-image-2.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <title>Log analysis | Ignisyn Systems</title>
-  <meta name="description" content="Upload your datalogs and get a written report back. We check knock, timing, air/fuel ratio and temperatures, and tell you what we'd change.">
+  <meta name="description" content="Upload your datalogs and get a written report back. We check your sensors, fuel in every cell you drove, knock, VTEC and fuel trims, and tell you what we'd change.">
   <meta name="robots" content="noindex, nofollow">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600;125,700;125,800&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=19">
+  <style>
+    .report-ex { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 32px; align-items: start; margin-top: 28px; }
+    .maps { display: grid; grid-template-columns: minmax(0, 1fr) 132px; gap: 24px; align-items: start; background: #0d0d12; border: 1px solid var(--line-2); border-radius: 14px; padding: 20px; }
+    .cells { border-collapse: separate; border-spacing: 2px; width: 100%; table-layout: fixed; font-variant-numeric: tabular-nums; font-size: 13px; line-height: 1.2; }
+    .cells caption { text-align: left; font-weight: 600; font-size: 14px; padding: 0 2px 8px; }
+    .cells th { font-weight: 500; color: var(--muted); padding: 5px 2px; text-align: center; }
+    .cells tbody th { text-align: right; padding-right: 6px; }
+    .cells td { text-align: center; padding: 6px 0; border-radius: 3px; background: #15151b; color: #fff; }
+    .cells td.thin { color: var(--muted); }
+    .map-key { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--muted); margin: 0; }
+    .map-key i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 7px; vertical-align: -1px; }
+    .sum { margin: 0; }
+    .sum div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+    .sum dt { color: var(--muted); white-space: nowrap; }
+    .sum dd { margin: 0; text-align: right; font-weight: 600; }
+    .ex-note { max-width: 80ch; margin: 20px 0 0; }
+    .limits p { color: #cfc9c1; max-width: 72ch; }
+    @media (max-width: 960px) { .report-ex { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) { .maps { grid-template-columns: 1fr; padding: 12px 8px; } .cells { font-size: 11px; border-spacing: 1px; } .cells.hi { max-width: 150px; } }
+  </style>
   <script>document.documentElement.className = 'js';</script>
 </head>
 <body>
@@ -64,43 +84,112 @@
     </section>
 
     <section class="section">
-      <div class="wrap two-col">
-        <div>
-          <p class="kicker">What you get</p>
-          <h2>A report, not a guess</h2>
-          <!-- DRAFT: adjust to what you actually check -->
-          <p class="muted">We go through the log and send back notes on what we see, flagged by how much it matters, with what we'd change.</p>
-          <ul class="list">
-            <li>Knock and timing</li>
-            <li>Air/fuel ratio and fuel trims</li>
-            <li>Boost and load</li>
-            <li>Temperatures</li>
-            <li>Anything else that looks off</li>
-          </ul>
-        </div>
-        <div>
-          <p class="kicker">Before you upload</p>
-          <h2>How to send logs</h2>
-          <ol class="list">
-            <li>Log the problem when it happens, not just a cruise around the block.</li>
-            <li>Name files so we can tell them apart, e.g. <code>pull-3rd-gear.csv</code>.</li>
-            <li>CSV or your logger's own format is fine. Zip lots of files together.</li>
-            <li>Big files? Zip them first.</li>
-            <li>Tuning with us already? Add your request number so it lands in the right place.</li>
-          </ol>
+      <div class="wrap">
+        <h2>What we check</h2>
+        <p class="muted why-lede">We built our own tools to read the whole log, every channel and every cell you drove. Then we go through the results and write up what we found, how much it matters, and what we'd change.</p>
+        <div class="policy three">
+          <div><h3>Sensors first</h3><p>Wideband, battery voltage, coolant, intake air, barometer and cam angle. If the wideband froze or wasn't ready, we hold back the fuel and knock findings and tell you to fix it first, because those numbers would be wrong.</p></div>
+          <div><h3>Fuel in every cell you drove</h3><p>Measured air/fuel ratio against the tune's own target, cell by cell, with low cam and high cam kept apart. We also total it for idle, cruise, part load and full load.</p></div>
+          <div><h3>Knock</h3><p>Where the ECU pulled timing for knock, by rpm and load, how many degrees it took out, and how often.</p></div>
+          <div><h3>VTEC</h3><p>The rpm where it engages and releases, how long the oil pressure takes to follow the solenoid, and how much the fuel jumps when the cam switches at full throttle.</p></div>
+          <div><h3>Fuel trims</h3><p>Every time the short-term trim hit its limit, for how long, and whether it happened right after a fuel cut.</p></div>
+          <div><h3>What to log next</h3><p>A map of which cells have enough data and which don't, so you know what to drive next time.</p></div>
         </div>
       </div>
     </section>
 
     <section class="section">
       <div class="wrap">
-        <p class="kicker">Loggers</p>
-        <h2>What to log, by platform</h2>
-        <div class="faq">
-          <!-- PLACEHOLDERS: one entry per logger/platform with its channel list -->
-          <details><summary>Hondata KPro4 (KManager)</summary><p>Record a datalog in KManager with your wideband connected and send the .kdl file as it is. Log at least RPM, MAP, throttle, wideband AFR, ignition timing, knock retard, cam angle, intake air and coolant temperature.</p></details>
-          <details><summary>Other loggers (FlashPro, KTuner and others)</summary><p>Export a CSV with the same channels where your logger has them, and tell us which logger it came from.</p></details>
-          <details><summary>Not sure what to log?</summary><p>Send what you have and tell us the logger. We'll tell you what to add.</p></details>
+        <h2>An example from our own car</h2>
+        <p class="muted why-lede">These are two logs from our 2006 RSX Type-S on Hondata KPro, recorded on October 17, 2026. Each number is how far the fuel was from the tune's target in that cell, in percent. Plus is lean and minus is rich.</p>
+        <div class="report-ex">
+          <div class="maps">
+          <table class="cells">
+            <caption>Low cam</caption>
+            <thead><tr><th scope="col">rpm</th><th scope="col">21</th><th scope="col">30</th><th scope="col">41</th><th scope="col">53</th><th scope="col">64</th><th scope="col">76</th><th scope="col">87</th><th scope="col">99</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">750</th><td></td><td style="background:rgba(62,217,157,.42)">&minus;0.6</td><td class="thin">&middot;</td><td class="thin">&middot;</td><td class="thin">&middot;</td><td class="thin">&middot;</td><td></td><td class="thin">&middot;</td></tr>
+              <tr><th scope="row">1,000</th><td style="background:rgba(255,77,94,.42)">+23.5</td><td style="background:rgba(69,214,149,.42)">+0.4</td><td style="background:rgba(150,154,125,.42)">+4.6</td><td style="background:rgba(162,146,121,.42)">+5.2</td><td style="background:rgba(92,197,142,.42)">+1.6</td><td style="background:rgba(210,110,107,.42)">+7.7</td><td></td><td class="thin">&middot;</td></tr>
+              <tr><th scope="row">1,250</th><td class="thin">&middot;</td><td class="thin">&middot;</td><td style="background:rgba(67,216,149,.42)">+0.3</td><td style="background:rgba(70,191,207,.42)">&minus;5.4</td><td style="background:rgba(108,186,137,.42)">+2.4</td><td style="background:rgba(63,215,161,.42)">&minus;1.0</td><td class="thin">&middot;</td><td></td></tr>
+              <tr><th scope="row">1,500</th><td class="thin">&middot;</td><td class="thin">&middot;</td><td style="background:rgba(239,88,99,.42)">+9.2</td><td style="background:rgba(62,217,156,.42)">&minus;0.5</td><td style="background:rgba(148,156,125,.42)">+4.5</td><td style="background:rgba(63,214,162,.42)">&minus;1.1</td><td></td><td class="thin">&middot;</td></tr>
+              <tr><th scope="row">1,750</th><td class="thin">&middot;</td><td style="background:rgba(255,77,94,.42)">+24.2</td><td style="background:rgba(148,156,125,.42)">+4.5</td><td style="background:rgba(102,190,139,.42)">+2.1</td><td style="background:rgba(133,167,130,.42)">+3.7</td><td style="background:rgba(64,211,169,.42)">&minus;1.7</td><td class="thin">&middot;</td><td class="thin">&middot;</td></tr>
+              <tr><th scope="row">2,000</th><td class="thin">&middot;</td><td style="background:rgba(64,209,173,.42)">&minus;2.1</td><td style="background:rgba(68,198,194,.42)">&minus;4.1</td><td style="background:rgba(61,220,151,.42)">0.0</td><td style="background:rgba(67,216,149,.42)">+0.3</td><td style="background:rgba(102,190,139,.42)">+2.1</td><td class="thin">&middot;</td><td></td></tr>
+              <tr><th scope="row">2,250</th><td class="thin">&middot;</td><td class="thin">&middot;</td><td style="background:rgba(78,207,146,.42)">+0.9</td><td style="background:rgba(67,216,149,.42)">+0.3</td><td class="thin">&middot;</td><td style="background:rgba(64,209,172,.42)">&minus;2.0</td><td></td><td></td></tr>
+              <tr><th scope="row">2,500</th><td class="thin">&middot;</td><td class="thin">&middot;</td><td style="background:rgba(77,209,146,.42)">+0.8</td><td style="background:rgba(88,200,143,.42)">+1.4</td><td style="background:rgba(63,212,166,.42)">&minus;1.4</td><td style="background:rgba(64,210,171,.42)">&minus;1.9</td><td></td><td class="thin">&middot;</td></tr>
+              <tr><th scope="row">2,750</th><td class="thin">&middot;</td><td class="thin">&middot;</td><td class="thin">&middot;</td><td style="background:rgba(71,188,213,.42)">&minus;6.0</td><td style="background:rgba(62,215,160,.42)">&minus;0.9</td><td style="background:rgba(65,207,176,.42)">&minus;2.4</td><td style="background:rgba(73,211,148,.42)">+0.6</td><td class="thin">&middot;</td></tr>
+              <tr><th scope="row">3,000</th><td class="thin">&middot;</td><td class="thin">&middot;</td><td style="background:rgba(61,218,154,.42)">&minus;0.3</td><td style="background:rgba(65,206,177,.42)">&minus;2.5</td><td style="background:rgba(65,208,175,.42)">&minus;2.3</td><td style="background:rgba(69,192,204,.42)">&minus;5.1</td><td style="background:rgba(67,201,187,.42)">&minus;3.5</td><td class="thin">&middot;</td></tr>
+              <tr><th scope="row">3,500</th><td class="thin">&middot;</td><td class="thin">&middot;</td><td class="thin">&middot;</td><td style="background:rgba(62,216,159,.42)">&minus;0.8</td><td style="background:rgba(64,209,173,.42)">&minus;2.1</td><td style="background:rgba(64,211,168,.42)">&minus;1.6</td><td style="background:rgba(69,214,149,.42)">+0.4</td><td class="thin">&middot;</td></tr>
+              <tr><th scope="row">4,000</th><td class="thin">&middot;</td><td class="thin">&middot;</td><td class="thin">&middot;</td><td class="thin">&middot;</td><td class="thin">&middot;</td><td style="background:rgba(106,187,138,.42)">+2.3</td><td style="background:rgba(108,186,137,.42)">+2.4</td><td style="background:rgba(63,214,163,.42)">&minus;1.2</td></tr>
+              <tr><th scope="row">4,500</th><td class="thin">&middot;</td><td class="thin">&middot;</td><td class="thin">&middot;</td><td class="thin">&middot;</td><td class="thin">&middot;</td><td class="thin">&middot;</td><td style="background:rgba(146,157,126,.42)">+4.4</td><td style="background:rgba(110,184,137,.42)">+2.5</td></tr>
+            </tbody>
+          </table>
+          <table class="cells hi">
+            <caption>High cam</caption>
+            <thead><tr><th scope="col">rpm</th><th scope="col">99</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">4,500</th><td style="background:rgba(69,214,149,.42)">+0.4</td></tr>
+              <tr><th scope="row">5,000</th><td style="background:rgba(139,163,128,.42)">+4.0</td></tr>
+              <tr><th scope="row">5,250</th><td style="background:rgba(139,163,128,.42)">+4.0</td></tr>
+              <tr><th scope="row">5,500</th><td style="background:rgba(108,186,137,.42)">+2.4</td></tr>
+              <tr><th scope="row">5,750</th><td style="background:rgba(86,201,144,.42)">+1.3</td></tr>
+              <tr><th scope="row">6,000</th><td style="background:rgba(88,200,143,.42)">+1.4</td></tr>
+              <tr><th scope="row">6,250</th><td style="background:rgba(106,187,138,.42)">+2.3</td></tr>
+              <tr><th scope="row">6,500</th><td style="background:rgba(71,213,148,.42)">+0.5</td></tr>
+              <tr><th scope="row">6,750</th><td style="background:rgba(100,191,140,.42)">+2.0</td></tr>
+              <tr><th scope="row">7,000</th><td style="background:rgba(96,194,141,.42)">+1.8</td></tr>
+              <tr><th scope="row">7,400</th><td style="background:rgba(104,189,138,.42)">+2.2</td></tr>
+              <tr><th scope="row">7,700</th><td style="background:rgba(102,190,139,.42)">+2.1</td></tr>
+              <tr><th scope="row">8,500</th><td style="background:rgba(111,183,136,.42)">+2.6</td></tr>
+            </tbody>
+          </table>
+          <p class="map-key"><span><i style="background:#ff4d5e"></i>lean</span><span><i style="background:#3ddc97"></i>on target</span><span><i style="background:#4da6ff"></i>rich</span><span>&middot; driven, but not enough data</span><span>Columns are manifold pressure in kPa</span></p>
+          </div>
+          <dl class="sum">
+            <div><dt>Engine running</dt><dd>13 minutes</dd></div>
+            <div><dt>Sensors</dt><dd>All read normal</dd></div>
+            <div><dt>Idle</dt><dd>0.4% rich</dd></div>
+            <div><dt>Cruise</dt><dd>2.3% rich</dd></div>
+            <div><dt>Part load</dt><dd>0.6% lean</dd></div>
+            <div><dt>Full load</dt><dd>2.0% lean</dd></div>
+            <div><dt>Knock retard</dt><dd>None logged</dd></div>
+            <div><dt>VTEC engages</dt><dd>4,464 rpm</dd></div>
+            <div><dt>Log next</dt><dd>More days, and high cam at part throttle</dd></div>
+          </dl>
+        </div>
+        <p class="muted ex-note">The averages are close to target, but single cells are not. The two largest, +24.2% and +23.5%, each come from less than a second of driving, so we would want more data there before changing anything. The fuel pump failed on the second drive, so we only used that log up to the point before the pressure first dropped.</p>
+      </div>
+    </section>
+
+    <section class="section limits">
+      <div class="wrap">
+        <h2>What a log can't tell you</h2>
+        <p>If no knock retard shows up, the log can't say whether the engine never knocked or knock control was turned off in the tune. We'll ask you which it is.</p>
+        <p>A wideband can be wrong and still look normal. Ours read about 6.6% rich at full throttle on the high cam because of a bad ground and the offset set to make up for it. We only got that number by comparing logs from before and after the repair.</p>
+        <p>The wideband reading reaches the ECU about ten times a second, however fast you log. So we judge fuel where you held the engine steady, not in the instant you step on the throttle.</p>
+        <p>For VTEC, the log shows oil pressure at the switch. It doesn't show whether the pins in the rocker arms locked.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap two-col">
+        <div>
+          <h2>How to send logs</h2>
+          <ol class="list">
+            <li>Send the KPro <code>.kdl</code> file if you can. It has VTEC and knock channels that a CSV exported from KManager leaves out.</li>
+            <li>Get the engine fully warm. Logs from more than one day tell us more than one long log.</li>
+            <li>If something feels wrong, log it while it happens, not just a cruise around the block.</li>
+            <li>Name files so we can tell them apart, e.g. <code>pull-3rd-gear.kdl</code>.</li>
+            <li>Zip big files, or lots of files, together.</li>
+            <li>Tuning with us already? Add your request number so it lands in the right place.</li>
+          </ol>
+        </div>
+        <div>
+          <h2>What to log</h2>
+          <div class="faq" style="margin-top:0">
+            <details open><summary>Hondata KPro4 (KManager)</summary><p>Record a datalog in KManager with your wideband connected. Log at least RPM, MAP, throttle, wideband AFR, ignition timing, knock retard, cam angle, intake air and coolant temperature.</p></details>
+            <details open><summary>FlashPro and KTuner</summary><p>Coming soon. Our tools read KPro logs today, and we're working on these two.</p></details>
+            <details><summary>Not sure what to log?</summary><p>Send what you have and tell us the logger. We'll tell you what to add.</p></details>
+          </div>
         </div>
       </div>
     </section>
